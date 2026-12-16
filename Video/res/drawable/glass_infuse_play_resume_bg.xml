@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#20000000">
+    <item android:id="@+id/resume_bg_base">
+        <shape android:shape="rectangle">
+            <corners android:radius="999dp" />
+            <solid android:color="#D6D8DC" />
+            <stroke
+                android:width="0.75dp"
+                android:color="#1A000000" />
+        </shape>
+    </item>
+    <item android:id="@+id/resume_progress_clip">
+        <clip
+            android:clipOrientation="horizontal"
+            android:gravity="left">
+            <shape android:shape="rectangle">
+                <corners android:radius="999dp" />
+                <solid android:color="#FFFFFFFF" />
+            </shape>
+        </clip>
+    </item>
+</ripple>

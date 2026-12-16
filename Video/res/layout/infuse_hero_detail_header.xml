@@ -1,0 +1,750 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/infuse_hero_detail_header"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:paddingStart="20dp"
+    android:paddingEnd="20dp"
+    android:paddingTop="268dp">
+
+    <!-- 1. Title / Logo View -->
+    <ImageView
+        android:id="@+id/infuse_hero_logo"
+        android:layout_width="wrap_content"
+        android:layout_height="72dp"
+        android:maxWidth="280dp"
+        android:layout_gravity="center_horizontal"
+        android:adjustViewBounds="true"
+        android:scaleType="fitCenter"
+        android:visibility="gone"
+        tools:visibility="visible"
+        android:contentDescription="Title Logo" />
+
+    <TextView
+        android:id="@+id/infuse_hero_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:textColor="@color/white"
+        android:shadowColor="#80000000"
+        android:shadowDx="0"
+        android:shadowDy="2"
+        android:shadowRadius="6"
+        tools:text="Harry Potter and the Chamber of Secrets" />
+
+    <!-- Active Episode Title: S01 • E02 - Name (Single line, overflow hidden) -->
+    <TextView
+        android:id="@+id/infuse_episode_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="6dp"
+        android:gravity="center"
+        android:singleLine="true"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textColor="#E8E8ED"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:fontFamily="sans-serif-medium"
+        android:visibility="gone"
+        tools:visibility="visible"
+        tools:text="S01 • E02 - The Case of the Missing Scrolls" />
+
+    <!-- 2. Metadata Line: duration  year  classified rating  resolution  genre -->
+    <LinearLayout
+        android:id="@+id/infuse_metadata_line"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginTop="10dp">
+
+        <!-- Duration: 2 hr 25 min -->
+        <TextView
+            android:id="@+id/infuse_meta_duration"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/glass_dark_text_primary"
+            android:textSize="12.5sp"
+            android:textStyle="bold"
+            tools:text="2 hr 25 min" />
+
+        <!-- Year: 2011 -->
+        <TextView
+            android:id="@+id/infuse_meta_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:textColor="@color/glass_dark_text_primary"
+            android:textSize="12.5sp"
+            android:textStyle="bold"
+            tools:text="2011" />
+
+        <!-- Classified rating (e.g. PG-13, R, U/A 16+) -->
+        <TextView
+            android:id="@+id/infuse_meta_age"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:background="@drawable/glass_meta_pill"
+            android:textColor="@color/glass_dark_text_primary"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <!-- Resolution: 1080p -->
+        <TextView
+            android:id="@+id/infuse_meta_resolution"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:textColor="@color/glass_dark_text_primary"
+            android:textSize="12.5sp"
+            android:textStyle="bold"
+            tools:text="1080p" />
+
+        <!-- Genre: Adventure, Fantasy -->
+        <TextView
+            android:id="@+id/infuse_meta_genre"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:singleLine="true"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:maxWidth="130dp"
+            android:textColor="@color/glass_dark_text_primary"
+            android:textSize="12.5sp"
+            android:textStyle="bold"
+            tools:text="Adventure, Fantasy" />
+
+    </LinearLayout>
+
+    <!-- 2b. Audio Language Pills (Above Play Button, below Meta Line) -->
+    <HorizontalScrollView
+        android:id="@+id/infuse_audio_languages_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:scrollbars="none"
+        android:fillViewport="true"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <LinearLayout
+            android:id="@+id/infuse_audio_languages_container"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:orientation="horizontal"
+            android:gravity="center" />
+
+    </HorizontalScrollView>
+
+    <!-- 3. Big Infuse Pill Play / Resume Button Container -->
+    <FrameLayout
+        android:id="@+id/infuse_play_pill_button"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="14dp"
+        android:background="@drawable/glass_infuse_hero_play"
+        android:clipToOutline="true"
+        android:clickable="true"
+        android:focusable="true">
+
+        <!-- Progress fill indicator for Resume mode -->
+        <View
+            android:id="@+id/infuse_play_progress_fill"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_gravity="start|center_vertical"
+            android:background="@drawable/glass_infuse_play_progress_fill"
+            android:visibility="gone" />
+
+        <!-- Play / Resume text -->
+        <TextView
+            android:id="@+id/infuse_play_pill_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:textColor="#1C1D21"
+            android:textSize="15sp"
+            android:fontFamily="sans-serif"
+            android:text="Play" />
+    </FrameLayout>
+
+    <!-- 4. Action Icon Buttons: Eye (Watched), Download, Bookmark, Star (Favorite), Trash -->
+    <LinearLayout
+        android:id="@+id/infuse_actions_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="0dp">
+
+        <ImageButton
+            android:id="@+id/infuse_action_watched"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_infuse_eye"
+            app:tint="@color/glass_dark_text_primary"
+            android:contentDescription="Mark as Watched" />
+
+        <Space
+            android:layout_width="20dp"
+            android:layout_height="match_parent" />
+
+        <ImageButton
+            android:id="@+id/infuse_action_download"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_infuse_download"
+            app:tint="@color/glass_dark_text_primary"
+            android:contentDescription="Download" />
+
+        <Space
+            android:layout_width="20dp"
+            android:layout_height="match_parent" />
+
+        <ImageButton
+            android:id="@+id/infuse_action_bookmark"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_infuse_bookmark"
+            app:tint="@color/glass_dark_text_primary"
+            android:contentDescription="Bookmark" />
+
+        <Space
+            android:layout_width="20dp"
+            android:layout_height="match_parent" />
+
+        <ImageButton
+            android:id="@+id/infuse_action_star"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_star_outline"
+            app:tint="@color/glass_dark_text_primary"
+            android:contentDescription="Favorite" />
+
+        <Space
+            android:layout_width="20dp"
+            android:layout_height="match_parent" />
+
+        <ImageButton
+            android:id="@+id/infuse_action_trash"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_infuse_trash"
+            app:tint="@color/glass_dark_text_primary"
+            android:contentDescription="Delete" />
+
+    </LinearLayout>
+
+    <!-- 5. Movie Description / Synopsis (Horizontally Centered & Click to Expand) -->
+    <TextView
+        android:id="@+id/infuse_synopsis"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:textAlignment="center"
+        android:textColor="@color/glass_dark_text_primary"
+        android:textSize="13sp"
+        android:lineSpacingExtra="3.5dp"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:clickable="true"
+        android:focusable="true"
+        android:background="?attr/selectableItemBackground"
+        tools:text="Movie synopsis goes here..." />
+
+    <!-- 6. Critic Ratings Row (Horizontally Centered, Simple UI: [icon][rating]) -->
+    <LinearLayout
+        android:id="@+id/infuse_critic_ratings"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginTop="14dp">
+
+        <!-- IMDb [icon][rating] -->
+        <LinearLayout
+            android:id="@+id/infuse_badge_imdb_container"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <ImageView
+                android:layout_width="28dp"
+                android:layout_height="14dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_badge_imdb"
+                android:contentDescription="IMDb" />
+
+            <TextView
+                android:id="@+id/infuse_badge_imdb"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                tools:text="8.8" />
+        </LinearLayout>
+
+        <Space
+            android:id="@+id/infuse_space_tmdb"
+            android:layout_width="14dp"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+        <!-- TMDb [icon][rating] -->
+        <LinearLayout
+            android:id="@+id/infuse_badge_tmdb_container"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <ImageView
+                android:layout_width="28dp"
+                android:layout_height="14dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_badge_tmdb"
+                android:contentDescription="TMDb" />
+
+            <TextView
+                android:id="@+id/infuse_badge_tmdb"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                tools:text="8.4" />
+        </LinearLayout>
+
+        <Space
+            android:id="@+id/infuse_space_rt"
+            android:layout_width="14dp"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+        <!-- Rotten Tomatoes [icon][rating] -->
+        <LinearLayout
+            android:id="@+id/infuse_badge_rt_container"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <ImageView
+                android:layout_width="19dp"
+                android:layout_height="19dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_badge_rt"
+                android:contentDescription="Rotten Tomatoes" />
+
+            <TextView
+                android:id="@+id/infuse_badge_rt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                tools:text="81%" />
+        </LinearLayout>
+
+        <Space
+            android:id="@+id/infuse_space_popcorn"
+            android:layout_width="14dp"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+        <!-- Popcorn (Audience) [icon][rating] -->
+        <LinearLayout
+            android:id="@+id/infuse_badge_popcorn_container"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <ImageView
+                android:layout_width="19dp"
+                android:layout_height="19dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_badge_popcorn"
+                android:contentDescription="Audience Popcorn" />
+
+            <TextView
+                android:id="@+id/infuse_badge_popcorn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                tools:text="82%" />
+        </LinearLayout>
+
+        <Space
+            android:id="@+id/infuse_space_meta"
+            android:layout_width="14dp"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+        <!-- Metacritic [icon][rating] -->
+        <LinearLayout
+            android:id="@+id/infuse_badge_meta_container"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <ImageView
+                android:layout_width="19dp"
+                android:layout_height="19dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_badge_meta"
+                android:contentDescription="Metacritic" />
+
+            <TextView
+                android:id="@+id/infuse_badge_meta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                tools:text="67" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- 6b. Episodes Section for TV Shows (Above Cast & Crew, Below Ratings) -->
+    <LinearLayout
+        android:id="@+id/lucent_episodes_section"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="24dp"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <!-- Season Selector Header -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp">
+
+            <!-- Season Dropdown Button (e.g. "Season 1 ▾") -->
+            <LinearLayout
+                android:id="@+id/btn_season_selector"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_toStartOf="@id/btn_view_all_episodes"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="8dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp">
+
+                <TextView
+                    android:id="@+id/tv_season_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:text="Season 1"
+                    android:textColor="@color/white"
+                    android:textSize="18sp"
+                    android:fontFamily="sans-serif-black" />
+
+                <ImageView
+                    android:id="@+id/iv_season_dropdown_arrow"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_marginStart="4dp"
+                    android:src="@drawable/ic_chevron_down"
+                    app:tint="@color/white" />
+            </LinearLayout>
+
+            <!-- Episode Counter / Season Selector trigger -->
+            <TextView
+                android:id="@+id/btn_view_all_episodes"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:textColor="#A0A0A5"
+                android:textSize="14sp"
+                android:fontFamily="sans-serif-medium"
+                android:clickable="true"
+                android:focusable="true"
+                android:padding="4dp"
+                tools:text="10 episodes" />
+        </RelativeLayout>
+
+        <!-- Horizontal Episodes RecyclerView -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/episodes_recycler_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:nestedScrollingEnabled="false"
+            android:overScrollMode="never" />
+
+        <!-- Batch Pagination Pills for long seasons (>25 episodes: 1-25, 26-50, etc.) -->
+        <HorizontalScrollView
+            android:id="@+id/episode_batch_scroll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:scrollbars="none"
+            android:overScrollMode="never"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <LinearLayout
+                android:id="@+id/episode_batch_container"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical" />
+        </HorizontalScrollView>
+
+    </LinearLayout>
+
+    <!-- 6c. Movies Section for Collections (Portrait 2:3 Poster Cards) -->
+    <LinearLayout
+        android:id="@+id/lucent_collection_movies_section"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="24dp"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:id="@+id/collection_movies_header"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_toStartOf="@id/collection_movies_counter"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="8dp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:text="Movies"
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                android:fontFamily="sans-serif-black" />
+
+            <TextView
+                android:id="@+id/collection_movies_counter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:textColor="#A0A0A5"
+                android:textSize="14sp"
+                android:fontFamily="sans-serif-medium"
+                tools:text="3 movies" />
+        </RelativeLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/collection_movies_recycler"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:nestedScrollingEnabled="false"
+            android:overScrollMode="never" />
+
+    </LinearLayout>
+
+    <!-- 7. Cast & Crew Section (Horizontally scrollable with scroll bar) -->
+    <LinearLayout
+        android:id="@+id/lucent_cast_section"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="24dp"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <TextView
+            android:id="@+id/lucent_cast_header"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Cast &amp; Crew"
+            android:textColor="@color/white"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="12dp" />
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="horizontal"
+            android:scrollbarSize="2dp"
+            android:scrollbarThumbHorizontal="@color/glass_dark_accent"
+            android:fillViewport="false">
+
+            <LinearLayout
+                android:id="@+id/lucent_cast_container"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingBottom="6dp" />
+
+        </HorizontalScrollView>
+
+    </LinearLayout>
+
+    <!-- 8. Genre Section (Clickable Pills) -->
+    <LinearLayout
+        android:id="@+id/lucent_genre_section"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="22dp"
+        android:layout_marginBottom="16dp"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <TextView
+            android:id="@+id/lucent_genre_header"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Genres"
+            android:textColor="@color/white"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="12dp" />
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none"
+            android:fillViewport="false">
+
+            <LinearLayout
+                android:id="@+id/lucent_genre_container"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+
+        </HorizontalScrollView>
+
+    </LinearLayout>
+
+    <!-- Source Widget Section (Below Genre, Above File Info) -->
+    <LinearLayout
+        android:id="@+id/lucent_source_widget_section"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="24dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/lucent_source_widget_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/white"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="12dp"
+            android:text="Recently Added" />
+
+        <!-- Horizontal Recycler -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/lucent_source_widget_recycler"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:nestedScrollingEnabled="false"
+            android:overScrollMode="never" />
+
+    </LinearLayout>
+
+</LinearLayout>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Frosted Light Acrylic/Glass Card Surface with Subtle Specular Rim -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Outer rim highlight -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="22dp" />
+            <solid android:color="#26000000" />
+        </shape>
+    </item>
+    <!-- Frosted translucent milk glass body with 1dp inset -->
+    <item
+        android:top="1dp"
+        android:bottom="1dp"
+        android:left="1dp"
+        android:right="1dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="21dp" />
+            <gradient
+                android:type="linear"
+                android:angle="270"
+                android:startColor="#F4FFFFFF"
+                android:endColor="#EBF0F2F6" />
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,666 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/profile_hub_scroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:overScrollMode="never">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="48dp">
+
+        <!-- ============================================================== -->
+        <!-- 1. USER PROFILE CARD (YouTube "You" Style)                    -->
+        <!-- ============================================================== -->
+        <LinearLayout
+            android:id="@+id/hub_user_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/lucent_sidebar_profile_card_dark"
+            android:orientation="vertical"
+            android:padding="18dp"
+            android:layout_marginBottom="20dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <FrameLayout
+                    android:layout_width="54dp"
+                    android:layout_height="54dp">
+
+                    <TextView
+                        android:id="@+id/hub_user_avatar"
+                        android:layout_width="54dp"
+                        android:layout_height="54dp"
+                        android:gravity="center"
+                        android:text="U"
+                        android:textColor="#FFFFFF"
+                        android:textSize="22sp"
+                        android:fontFamily="sans-serif-bold"
+                        android:background="@drawable/player_hud_capsule"
+                        android:backgroundTint="#3B82F6" />
+
+                    <ImageView
+                        android:id="@+id/hub_user_avatar_img"
+                        android:layout_width="54dp"
+                        android:layout_height="54dp"
+                        android:scaleType="centerCrop"
+                        android:visibility="gone"
+                        android:contentDescription="Account Avatar" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="16dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/hub_user_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Guest Viewer"
+                        android:textColor="#FFFFFF"
+                        android:textSize="18sp"
+                        android:fontFamily="sans-serif-bold" />
+
+                    <TextView
+                        android:id="@+id/hub_user_email"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Sign in to sync libraries &amp; watch history"
+                        android:textColor="#8E929B"
+                        android:textSize="12.5sp"
+                        android:fontFamily="sans-serif" />
+                </LinearLayout>
+
+                <!-- Action Button (Sign In / Switch / Manage) -->
+                <TextView
+                    android:id="@+id/hub_btn_auth_action"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:gravity="center"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:text="Sign In"
+                    android:textColor="#111318"
+                    android:textSize="13sp"
+                    android:fontFamily="sans-serif-bold"
+                    android:background="@drawable/lucent_auth_btn_primary"
+                    android:clickable="true"
+                    android:focusable="true" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ============================================================== -->
+        <!-- 2. CLOUD SERVER & FAMILY HUB (Active Media Server)             -->
+        <!-- ============================================================== -->
+        <TextView
+            android:id="@+id/hub_sec_title_media_server"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ACTIVE MEDIA SERVER"
+            android:textColor="#55FFFFFF"
+            android:textSize="11sp"
+            android:fontFamily="sans-serif-bold"
+            android:letterSpacing="0.08"
+            android:layout_marginStart="4dp"
+            android:layout_marginBottom="8dp"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/hub_server_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_grouped_card_dark"
+            android:orientation="vertical"
+            android:padding="18dp"
+            android:layout_marginBottom="24dp"
+            android:visibility="gone">
+
+            <!-- Server Cloud ID Header Row -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_toStartOf="@+id/hub_btn_copy_server_id"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/hub_server_id_label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Server Cloud ID"
+                        android:textColor="#8E929B"
+                        android:textSize="12sp"
+                        android:fontFamily="sans-serif" />
+
+                    <TextView
+                        android:id="@+id/hub_server_id"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="srv_cdbd6c39a3d73035"
+                        android:textColor="#FFFFFF"
+                        android:textSize="15.5sp"
+                        android:fontFamily="monospace" />
+
+                    <TextView
+                        android:id="@+id/hub_server_uri"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:text="webdav://server.example.com/webdav"
+                        android:textColor="#60A5FA"
+                        android:textSize="11.5sp"
+                        android:ellipsize="middle"
+                        android:maxLines="1" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/hub_btn_copy_server_id"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:background="@drawable/lucent_auth_btn_google"
+                    android:padding="9dp"
+                    android:src="@drawable/ic_copy_content"
+                    app:tint="#FFFFFF"
+                    android:clickable="true"
+                    android:focusable="true" />
+            </RelativeLayout>
+
+            <!-- Divider -->
+            <View
+                android:id="@+id/hub_server_divider"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#1AFFFFFF"
+                android:layout_marginBottom="12dp" />
+
+            <!-- Server Status & Auto-Sync Row -->
+            <LinearLayout
+                android:id="@+id/hub_server_status_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="12dp">
+
+                <TextView
+                    android:id="@+id/hub_server_sync_badge"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="🟢 Auto-Sync Active (Every 30s)"
+                    android:textColor="#34D399"
+                    android:textSize="12.5sp"
+                    android:fontFamily="sans-serif-medium" />
+
+                <TextView
+                    android:id="@+id/hub_btn_force_sync"
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:gravity="center"
+                    android:background="@drawable/player_hud_capsule"
+                    android:text="⚡ Force Sync"
+                    android:textColor="#FFFFFF"
+                    android:textSize="11.5sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:clickable="true"
+                    android:focusable="true" />
+            </LinearLayout>
+
+            <!-- Admin Status Badge (Visualized!) -->
+            <LinearLayout
+                android:id="@+id/hub_admin_badge_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/lucent_auth_btn_google"
+                android:orientation="vertical"
+                android:padding="14dp"
+                android:layout_marginBottom="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <FrameLayout
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:background="@drawable/player_hud_capsule"
+                        android:backgroundTint="#F59E0B">
+
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_admin_crown"
+                            app:tint="#111318" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="12dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/hub_admin_title"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Server Administrator (Verified)"
+                            android:textColor="#F59E0B"
+                            android:textSize="14sp"
+                            android:fontFamily="sans-serif-bold" />
+
+                        <TextView
+                            android:id="@+id/hub_admin_desc"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Full access to library automation, webhooks &amp; family members."
+                            android:textColor="#8E929B"
+                            android:textSize="11.5sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Webhooks & Automation Button (Visible when admin verified) -->
+                <TextView
+                    android:id="@+id/hub_btn_admin_action"
+                    android:layout_width="match_parent"
+                    android:layout_height="38dp"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center"
+                    android:background="@drawable/lucent_auth_btn_primary"
+                    android:text="⚡ Webhooks &amp; Library Automation"
+                    android:textColor="#111318"
+                    android:textSize="13sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+                <!-- Manage Members Button (Visible to admin) -->
+                <TextView
+                    android:id="@+id/hub_btn_manage_members"
+                    android:layout_width="match_parent"
+                    android:layout_height="38dp"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center"
+                    android:background="@drawable/lucent_auth_btn_google"
+                    android:text="👥 Manage Members &amp; Access"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- Family & Server Sharing Actions Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/hub_btn_connect_server"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1.2"
+                    android:gravity="center"
+                    android:background="@drawable/lucent_auth_btn_primary"
+                    android:text="⚡ Connect Server"
+                    android:textColor="#111318"
+                    android:textSize="13sp"
+                    android:fontFamily="sans-serif-bold"
+                    android:layout_marginEnd="6dp"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+                <TextView
+                    android:id="@+id/hub_btn_invite_family"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:background="@drawable/lucent_auth_btn_google"
+                    android:text="👥 Invite"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:layout_marginStart="3dp"
+                    android:layout_marginEnd="3dp"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+                <TextView
+                    android:id="@+id/hub_btn_join_server"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:background="@drawable/lucent_auth_btn_google"
+                    android:text="🔗 Join"
+                    android:textColor="#8E929B"
+                    android:textSize="13sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:layout_marginStart="6dp"
+                    android:clickable="true"
+                    android:focusable="true" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ============================================================== -->
+        <!-- 3. PREFERENCES & SETTINGS (Clean Grouped Rows)                 -->
+        <!-- ============================================================== -->
+        <TextView
+            android:id="@+id/hub_sec_title_preferences"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="PREFERENCES &amp; SETTINGS"
+            android:textColor="#55FFFFFF"
+            android:textSize="11sp"
+            android:fontFamily="sans-serif-bold"
+            android:letterSpacing="0.08"
+            android:layout_marginStart="4dp"
+            android:layout_marginBottom="8dp" />
+
+        <LinearLayout
+            android:id="@+id/hub_settings_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_grouped_card_dark"
+            android:orientation="vertical"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp">
+
+            <!-- Row 1: Playback & Display -->
+            <RelativeLayout
+                android:id="@+id/hub_nav_playback"
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:background="@drawable/lucent_sidebar_item_ripple"
+                android:clickable="true"
+                android:focusable="true">
+
+                <FrameLayout
+                    android:id="@+id/icon_box_playback"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:layout_centerVertical="true"
+                    android:background="@drawable/player_hud_capsule"
+                    android:backgroundTint="#8B5CF6">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_hub_settings"
+                        app:tint="#FFFFFF" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="14dp"
+                    android:layout_toEndOf="@+id/icon_box_playback"
+                    android:layout_toStartOf="@+id/chevron_playback"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/hub_title_playback"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Playback &amp; Appearance"
+                        android:textColor="#FFFFFF"
+                        android:textSize="15sp"
+                        android:fontFamily="sans-serif-medium" />
+
+                    <TextView
+                        android:id="@+id/hub_subtitle_playback"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Themes, hardware decoding, audio passthrough"
+                        android:textColor="#8E929B"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/chevron_playback"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:src="@drawable/ic_chevron_right"
+                    app:tint="#44FFFFFF" />
+            </RelativeLayout>
+
+            <!-- Row 2: Subtitles & Scraping -->
+            <RelativeLayout
+                android:id="@+id/hub_nav_subtitles"
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:background="@drawable/lucent_sidebar_item_ripple"
+                android:clickable="true"
+                android:focusable="true">
+
+                <FrameLayout
+                    android:id="@+id/icon_box_subtitles"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:layout_centerVertical="true"
+                    android:background="@drawable/player_hud_capsule"
+                    android:backgroundTint="#0EA5E9">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_hub_subtitles"
+                        app:tint="#FFFFFF" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="14dp"
+                    android:layout_toEndOf="@+id/icon_box_subtitles"
+                    android:layout_toStartOf="@+id/chevron_subtitles"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/hub_title_subtitles"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Subtitles &amp; Scraper"
+                        android:textColor="#FFFFFF"
+                        android:textSize="15sp"
+                        android:fontFamily="sans-serif-medium" />
+
+                    <TextView
+                        android:id="@+id/hub_subtitle_subtitles"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="OpenSubtitles, subtitle fonts, TMDb scraper"
+                        android:textColor="#8E929B"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/chevron_subtitles"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:src="@drawable/ic_chevron_right"
+                    app:tint="#44FFFFFF" />
+            </RelativeLayout>
+
+            <!-- Row 3: Trakt.tv -->
+            <RelativeLayout
+                android:id="@+id/hub_nav_trakt"
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:background="@drawable/lucent_sidebar_item_ripple"
+                android:clickable="true"
+                android:focusable="true">
+
+                <FrameLayout
+                    android:id="@+id/icon_box_trakt"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:layout_centerVertical="true"
+                    android:background="@drawable/player_hud_capsule"
+                    android:backgroundTint="#ED1C24">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:text="T"
+                        android:textColor="#FFFFFF"
+                        android:textSize="18sp"
+                        android:fontFamily="sans-serif-bold" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="14dp"
+                    android:layout_toEndOf="@+id/icon_box_trakt"
+                    android:layout_toStartOf="@+id/chevron_trakt"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/hub_title_trakt"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Trakt.tv"
+                        android:textColor="#FFFFFF"
+                        android:textSize="15sp"
+                        android:fontFamily="sans-serif-medium" />
+
+                    <TextView
+                        android:id="@+id/hub_subtitle_trakt"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Sync playback &amp; scrobble with Trakt"
+                        android:textColor="#8E929B"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/chevron_trakt"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:src="@drawable/ic_chevron_right"
+                    app:tint="#44FFFFFF" />
+            </RelativeLayout>
+
+            <!-- Row 4: About & Licenses -->
+            <RelativeLayout
+                android:id="@+id/hub_nav_about"
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:background="@drawable/lucent_sidebar_item_ripple"
+                android:clickable="true"
+                android:focusable="true">
+
+                <FrameLayout
+                    android:id="@+id/icon_box_about"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:layout_centerVertical="true"
+                    android:background="@drawable/player_hud_capsule"
+                    android:backgroundTint="#64748B">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_hub_about"
+                        app:tint="#FFFFFF" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="14dp"
+                    android:layout_toEndOf="@+id/icon_box_about"
+                    android:layout_toStartOf="@+id/chevron_about"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/hub_title_about"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="About Lucent"
+                        android:textColor="#FFFFFF"
+                        android:textSize="15sp"
+                        android:fontFamily="sans-serif-medium" />
+
+                    <TextView
+                        android:id="@+id/hub_subtitle_about"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Version 6.6.5 • Licenses &amp; Credits"
+                        android:textColor="#8E929B"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/chevron_about"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:src="@drawable/ic_chevron_right"
+                    app:tint="#44FFFFFF" />
+            </RelativeLayout>
+        </LinearLayout>
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

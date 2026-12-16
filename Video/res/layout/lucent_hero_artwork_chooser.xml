@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/hero_chooser_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF0B0C10">
+
+    <!-- Artwork Grid RecyclerView -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/hero_chooser_grid"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:overScrollMode="never"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="90dp"
+        android:paddingBottom="32dp" />
+
+    <!-- Top Header Gradient Scrim (theme-based, fades in smoothly on scroll) -->
+    <View
+        android:id="@+id/top_header_gradient_scrim"
+        android:layout_width="match_parent"
+        android:layout_height="130dp"
+        android:layout_gravity="top"
+        android:alpha="0.0" />
+
+    <!-- Loading Indicator -->
+    <ProgressBar
+        android:id="@+id/hero_chooser_progress"
+        android:layout_width="38dp"
+        android:layout_height="38dp"
+        android:layout_gravity="center"
+        android:indeterminate="true"
+        android:indeterminateTint="#FFFFFFFF"
+        android:visibility="visible" />
+
+    <!-- Empty State -->
+    <TextView
+        android:id="@+id/hero_chooser_empty"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:fontFamily="sans-serif-medium"
+        android:text="No artwork found"
+        android:textColor="#8E929B"
+        android:textSize="16sp"
+        android:visibility="gone" />
+
+    <!-- Top Sticky Bar (matching All> screen) -->
+    <RelativeLayout
+        android:id="@+id/top_floating_bar"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_gravity="top"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <!-- Top Left: Liquid Glass Circular Back Button -->
+        <com.archos.mediacenter.video.ui.LiquidGlassLinearLayout
+            android:id="@+id/hero_chooser_back"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            app:glassBackgroundOpacity="0.12"
+            app:glassSpecularOpacity="0.60"
+            app:glassBlurLevel="1.2"
+            app:glassBorderWidth="1.2dp"
+            app:glassPrismEffect="true">
+
+            <ImageView
+                android:id="@+id/top_btn_back_icon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_infuse_chevron_back"
+                app:tint="#FFFFFFFF" />
+        </com.archos.mediacenter.video.ui.LiquidGlassLinearLayout>
+
+        <!-- Center Title -->
+        <TextView
+            android:id="@+id/hero_chooser_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:fontFamily="sans-serif-medium"
+            android:text="@string/menu_change_hero_poster"
+            android:textColor="#FFFFFFFF"
+            android:textSize="17sp"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:maxWidth="180dp" />
+
+        <!-- Top Right: Liquid Glass Reset Pill -->
+        <com.archos.mediacenter.video.ui.LiquidGlassLinearLayout
+            android:id="@+id/hero_chooser_reset"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:gravity="center"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            app:glassBackgroundOpacity="0.12"
+            app:glassSpecularOpacity="0.60"
+            app:glassBlurLevel="1.2"
+            app:glassBorderWidth="1.2dp"
+            app:glassPrismEffect="true">
+
+            <TextView
+                android:id="@+id/hero_chooser_reset_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:text="Reset"
+                android:textColor="#FFFFFFFF"
+                android:textSize="13sp" />
+        </com.archos.mediacenter.video.ui.LiquidGlassLinearLayout>
+    </RelativeLayout>
+
+    <!-- Language Filter Pills (Logos only) -->
+    <HorizontalScrollView
+        android:id="@+id/hero_chooser_lang_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:scrollbars="none"
+        android:clipToPadding="false"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/hero_chooser_lang_container"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical" />
+    </HorizontalScrollView>
+
+</FrameLayout>

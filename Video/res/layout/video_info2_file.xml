@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:id="@+id/info_file_container"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content"
+	app:cardCornerRadius="0dp"
+	app:cardElevation="0dp"
+	app:cardBackgroundColor="@android:color/transparent"
+	android:background="@android:color/transparent">
+
+	<LinearLayout
+		android:id="@+id/file_info_content"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:paddingTop="18dp"
+		android:paddingBottom="8dp"
+		android:orientation="vertical">
+
+		<!-- Hidden header (User requested no heading) -->
+		<TextView
+			android:id="@+id/file_info_header"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:visibility="gone" />
+
+		<!-- 1. File Name -->
+		<TextView
+			android:id="@+id/file_name"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:fontFamily="sans-serif"
+			android:textColor="@color/white"
+			android:textSize="12.5sp"
+			android:lineSpacingExtra="2dp"
+			tools:text="Harry.Potter.And.The.Sorcerer's.Stone.2001.mkv" />
+
+		<!-- 2. Location -->
+		<TextView
+			android:id="@+id/file_path"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="5dp"
+			android:fontFamily="sans-serif"
+			android:textColor="#99FFFFFF"
+			android:textSize="12.5sp"
+			android:singleLine="false"
+			android:ellipsize="end"
+			tools:text="/Movies/Harry Potter" />
+
+		<!-- File access error if any -->
+		<TextView
+			android:id="@+id/file_error"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:paddingTop="6dp"
+			android:singleLine="false"
+			android:text="@string/file_access_error"
+			android:textColor="@color/error_text_over_blue_background"
+			android:textSize="12.5sp"
+			android:visibility="gone" />
+
+		<!-- 3. Size & Video Quality -->
+		<LinearLayout
+			android:id="@+id/row_size_quality"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="7dp"
+			android:orientation="horizontal">
+
+			<TextView
+				android:id="@+id/filesize"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:fontFamily="sans-serif"
+				android:textColor="#E0FFFFFF"
+				android:textSize="12.5sp"
+				tools:text="2.4 GB" />
+
+			<TextView
+				android:id="@+id/video_quality_line"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginStart="14dp"
+				android:fontFamily="sans-serif"
+				android:textColor="#E0FFFFFF"
+				android:textSize="12.5sp"
+				tools:text="H.264 (1080p)" />
+
+		</LinearLayout>
+
+		<!-- 4. Video Bitrate, FPS & Bit Depth -->
+		<LinearLayout
+			android:id="@+id/row_bitrate_fps"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="5dp"
+			android:orientation="horizontal">
+
+			<TextView
+				android:id="@+id/video_bitrate_text"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:fontFamily="sans-serif"
+				android:textColor="#99FFFFFF"
+				android:textSize="12.5sp"
+				tools:text="15.4 Mbps" />
+
+			<TextView
+				android:id="@+id/video_fps_text"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginStart="14dp"
+				android:fontFamily="sans-serif"
+				android:textColor="#99FFFFFF"
+				android:textSize="12.5sp"
+				tools:text="23.976 fps" />
+
+			<TextView
+				android:id="@+id/video_bitdepth_text"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginStart="14dp"
+				android:fontFamily="sans-serif"
+				android:textColor="#99FFFFFF"
+				android:textSize="12.5sp"
+				tools:text="10-bit" />
+
+		</LinearLayout>
+
+		<!-- 5. Audio Tracks -->
+		<LinearLayout
+			android:id="@+id/audio_row"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="6dp"
+			android:orientation="vertical">
+
+			<TextView
+				android:id="@+id/audio_track"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:fontFamily="sans-serif"
+				android:textColor="#CCFFFFFF"
+				android:textSize="12.5sp"
+				android:lineSpacingExtra="2dp"
+				android:textDirection="locale"
+				tools:text="1. English  AC3  5.1  384kb/s  48000Hz" />
+
+		</LinearLayout>
+
+		<!-- Hidden legacy stubs for view binding compatibility -->
+		<TextView
+			android:id="@+id/duration"
+			android:layout_width="0dp"
+			android:layout_height="0dp"
+			android:visibility="gone" />
+
+		<include
+			layout="@layout/audio_video_info_processing"
+			android:id="@+id/audio_video_info_processing"
+			android:layout_width="0dp"
+			android:layout_height="0dp"
+			android:visibility="gone" />
+
+		<LinearLayout
+			android:id="@+id/audio_video_info"
+			android:layout_width="0dp"
+			android:layout_height="0dp"
+			android:visibility="gone">
+
+			<TextView
+				android:id="@+id/video_track"
+				android:layout_width="0dp"
+				android:layout_height="0dp" />
+
+			<TextView
+				android:id="@+id/video_decoder"
+				android:layout_width="0dp"
+				android:layout_height="0dp" />
+
+		</LinearLayout>
+
+		<TableRow
+			android:id="@+id/technical_display_info_row"
+			android:layout_width="0dp"
+			android:layout_height="0dp"
+			android:visibility="gone">
+			<TextView android:id="@+id/technical_info" android:layout_width="0dp" android:layout_height="0dp" />
+		</TableRow>
+
+		<TableRow
+			android:id="@+id/technical_hdmi_info_row"
+			android:layout_width="0dp"
+			android:layout_height="0dp"
+			android:visibility="gone">
+			<TextView android:id="@+id/technical_hdmi_info" android:layout_width="0dp" android:layout_height="0dp" />
+		</TableRow>
+
+		<TableRow
+			android:id="@+id/technical_mediacodec_info_row"
+			android:layout_width="0dp"
+			android:layout_height="0dp"
+			android:visibility="gone">
+			<TextView android:id="@+id/technical_mediacodec_info" android:layout_width="0dp" android:layout_height="0dp" />
+		</TableRow>
+
+		<TableRow
+			android:id="@+id/technical_spatialization_info_row"
+			android:layout_width="0dp"
+			android:layout_height="0dp"
+			android:visibility="gone">
+			<TextView android:id="@+id/technical_spatialization_info" android:layout_width="0dp" android:layout_height="0dp" />
+		</TableRow>
+
+	</LinearLayout>
+
+</androidx.cardview.widget.CardView>

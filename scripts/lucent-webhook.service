@@ -1,0 +1,19 @@
+[Unit]
+Description=Lucent Media Cloud Webhook Receiver Service
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/lucent
+ExecStart=/usr/bin/python3 /opt/lucent/webhook_receiver.py --port 10001 --secret "lucent-family-cloud-secret"
+Restart=always
+RestartSec=5s
+
+# Optional Environment Overrides
+# Environment="SERVER_ID=srv_cdbd6c39a3d73035"
+# Environment="PORT=10001"
+# Environment="LUCENT_SECRET=lucent-family-cloud-secret"
+
+[Install]
+WantedBy=multi-user.target

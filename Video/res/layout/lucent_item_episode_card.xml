@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="168dp"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:layout_marginEnd="12dp"
+    android:clickable="true"
+    android:focusable="true">
+
+    <!-- Thumbnail Card with rounded corners and selection border -->
+    <FrameLayout
+        android:id="@+id/episode_card_container"
+        android:layout_width="168dp"
+        android:layout_height="96dp"
+        android:background="@drawable/lucent_episode_card_border_normal"
+        android:padding="2dp">
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="0dp"
+            app:cardBackgroundColor="#1A1B20">
+
+            <ImageView
+                android:id="@+id/episode_thumbnail"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/filetype_new_video" />
+
+            <!-- Download Status Badge at top|start -->
+            <FrameLayout
+                android:id="@+id/episode_download_badge"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="6dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/lucent_duration_badge_bg"
+                android:visibility="gone">
+
+                <ImageView
+                    android:id="@+id/episode_download_icon"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_download_complete"
+                    app:tint="#3EA6FF" />
+            </FrameLayout>
+
+            <!-- Orange Unwatched Corner Ribbon at top|end -->
+            <ImageView
+                android:id="@+id/episode_unwatched_badge"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:layout_gravity="top|end"
+                android:src="@drawable/ic_unwatched_corner_badge"
+                android:visibility="gone"
+                tools:visibility="visible" />
+
+            <!-- Duration Badge at bottom|end -->
+            <TextView
+                android:id="@+id/episode_duration"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|end"
+                android:layout_marginEnd="6dp"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/lucent_duration_badge_bg"
+                android:paddingStart="5dp"
+                android:paddingEnd="5dp"
+                android:paddingTop="1dp"
+                android:paddingBottom="1dp"
+                android:fontFamily="sans-serif-medium"
+                android:textColor="#FFFFFF"
+                android:textSize="10sp"
+                android:visibility="gone"
+                tools:text="45 min"
+                tools:visibility="visible" />
+
+            <!-- Bottom Progress Bar for In-Progress / Watched Episodes -->
+            <ProgressBar
+                android:id="@+id/episode_progress_bar"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="4dp"
+                android:layout_gravity="bottom"
+                android:progressDrawable="@drawable/lucent_resume_progress_bar"
+                android:visibility="gone" />
+
+        </androidx.cardview.widget.CardView>
+    </FrameLayout>
+
+    <!-- Episode Title below Thumbnail: "1. A Murder" -->
+    <TextView
+        android:id="@+id/episode_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:fontFamily="sans-serif-medium"
+        android:textColor="#E0E0E6"
+        android:textSize="13sp"
+        android:maxLines="2"
+        android:ellipsize="end"
+        tools:text="1. A Murder" />
+
+</LinearLayout>

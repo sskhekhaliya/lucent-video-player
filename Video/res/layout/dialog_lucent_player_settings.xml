@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/glass_bottom_sheet_bg"
+    android:paddingStart="20dp"
+    android:paddingEnd="20dp"
+    android:paddingTop="16dp"
+    android:paddingBottom="24dp">
+
+    <!-- Top Drag Handle -->
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/player_hud_capsule"
+        android:alpha="0.4"
+        android:layout_marginBottom="14dp" />
+
+    <!-- Title Bar: "Playback Settings" & Close 'X' -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:text="Playback Settings"
+            android:textColor="#FFFFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/settings_btn_close"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:background="@drawable/player_hud_circle"
+            android:src="@drawable/ic_player_close"
+            android:padding="8dp"
+            android:scaleType="fitCenter"
+            android:contentDescription="Close Settings" />
+    </RelativeLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:overScrollMode="never"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- ============================================== -->
+            <!-- 1. VOLUME BOOST / NIGHT MODE                   -->
+            <!-- ============================================== -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/player_hud_capsule"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp"
+                android:layout_marginBottom="16dp">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_toStartOf="@+id/switch_volume_boost"
+                    android:layout_centerVertical="true"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Volume Boost &amp; Dialogue Clarity"
+                        android:textColor="#FFFFFFFF"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Normalizes audio and amplifies quiet vocals"
+                        android:textColor="#80FFFFFF"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/switch_volume_boost"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true" />
+            </RelativeLayout>
+
+            <!-- ============================================== -->
+            <!-- 2. PLAYBACK SPEED                              -->
+            <!-- ============================================== -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Playback Speed"
+                android:textColor="#B3FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:scrollbars="none"
+                android:overScrollMode="never"
+                android:layout_marginBottom="18dp">
+
+                <LinearLayout
+                    android:id="@+id/speed_pills_container"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/speed_05"
+                        style="@style/LucentPlayerPill"
+                        android:text="0.5x" />
+
+                    <TextView
+                        android:id="@+id/speed_075"
+                        style="@style/LucentPlayerPill"
+                        android:text="0.75x" />
+
+                    <TextView
+                        android:id="@+id/speed_10"
+                        style="@style/LucentPlayerPillActive"
+                        android:text="1.0x (Normal)" />
+
+                    <TextView
+                        android:id="@+id/speed_125"
+                        style="@style/LucentPlayerPill"
+                        android:text="1.25x" />
+
+                    <TextView
+                        android:id="@+id/speed_15"
+                        style="@style/LucentPlayerPill"
+                        android:text="1.5x" />
+
+                    <TextView
+                        android:id="@+id/speed_20"
+                        style="@style/LucentPlayerPill"
+                        android:text="2.0x" />
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <!-- ============================================== -->
+            <!-- 3. AUDIO TRACK SELECTOR                        -->
+            <!-- ============================================== -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Audio Tracks"
+                android:textColor="#B3FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <LinearLayout
+                android:id="@+id/audio_tracks_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/player_hud_capsule"
+                android:padding="8dp"
+                android:layout_marginBottom="18dp" />
+
+            <!-- ============================================== -->
+            <!-- 4. SUBTITLE SELECTOR                           -->
+            <!-- ============================================== -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:text="Subtitles"
+                    android:textColor="#B3FFFFFF"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btn_online_subtitles"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:text="+ Search Online"
+                    android:textColor="#64B5F6"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:padding="4dp" />
+            </RelativeLayout>
+
+            <LinearLayout
+                android:id="@+id/subtitle_tracks_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/player_hud_capsule"
+                android:padding="8dp"
+                android:layout_marginBottom="20dp" />
+
+            <!-- ============================================== -->
+            <!-- 5. ADVANCED SETTINGS WITH TABS (Video / Audio) -->
+            <!-- ============================================== -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Advanced Settings"
+                android:textColor="#B3FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <!-- Tabs Segment: Video | Audio | Subtitles -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="@drawable/player_hud_capsule"
+                android:orientation="horizontal"
+                android:padding="4dp"
+                android:layout_marginBottom="14dp">
+
+                <TextView
+                    android:id="@+id/tab_video"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="Video"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/player_tab_active_bg" />
+
+                <TextView
+                    android:id="@+id/tab_audio"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="Audio"
+                    android:textColor="#80FFFFFF"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:background="@null" />
+
+                <TextView
+                    android:id="@+id/tab_subtitles"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="Subtitles"
+                    android:textColor="#80FFFFFF"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:background="@null" />
+            </LinearLayout>
+
+            <!-- Video Tab Content -->
+            <LinearLayout
+                android:id="@+id/content_tab_video"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/player_hud_capsule"
+                android:padding="16dp"
+                android:visibility="visible">
+
+                <!-- Hardware Decoder Switch -->
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:text="Hardware Acceleration (HW)"
+                        android:textColor="#FFFFFFFF"
+                        android:textSize="14sp" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/switch_hw_decoder"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:checked="true" />
+                </RelativeLayout>
+
+                <!-- Deinterlacing Switch -->
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:text="Deinterlacing"
+                        android:textColor="#FFFFFFFF"
+                        android:textSize="14sp" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/switch_deinterlace"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true" />
+                </RelativeLayout>
+            </LinearLayout>
+
+            <!-- Audio Tab Content -->
+            <LinearLayout
+                android:id="@+id/content_tab_audio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/player_hud_capsule"
+                android:padding="16dp"
+                android:visibility="gone">
+
+                <!-- Audio Sync / Delay Offset -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Audio Sync (Delay Offset)"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="14sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btn_audio_delay_minus"
+                        style="@style/LucentPlayerStepButton"
+                        android:text="-0.1s" />
+
+                    <TextView
+                        android:id="@+id/tv_audio_delay_val"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="0.0s"
+                        android:textColor="#64B5F6"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/btn_audio_delay_plus"
+                        style="@style/LucentPlayerStepButton"
+                        android:text="+0.1s" />
+                </LinearLayout>
+
+                <!-- Audio Passthrough Switch -->
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:text="Audio Passthrough (HDMI / Bitstream)"
+                        android:textColor="#FFFFFFFF"
+                        android:textSize="14sp" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/switch_audio_passthrough"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true" />
+                </RelativeLayout>
+            </LinearLayout>
+
+            <!-- Subtitles Tab Content -->
+            <LinearLayout
+                android:id="@+id/content_tab_subtitles"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/player_hud_capsule"
+                android:padding="16dp"
+                android:visibility="gone">
+
+                <!-- Subtitle Sync / Delay Offset -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Subtitle Sync (Delay Offset)"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="14sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btn_sub_delay_minus"
+                        style="@style/LucentPlayerStepButton"
+                        android:text="-0.2s" />
+
+                    <TextView
+                        android:id="@+id/tv_sub_delay_val"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="0.0s"
+                        android:textColor="#64B5F6"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/btn_sub_delay_plus"
+                        style="@style/LucentPlayerStepButton"
+                        android:text="+0.2s" />
+                </LinearLayout>
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

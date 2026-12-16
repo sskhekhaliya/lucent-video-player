@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/edit_info_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF0B0C10">
+
+    <!-- Results RecyclerView -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/list"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:overScrollMode="never"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="32dp" />
+
+    <!-- Top Header Gradient Scrim -->
+    <View
+        android:id="@+id/top_header_gradient_scrim"
+        android:layout_width="match_parent"
+        android:layout_height="220dp"
+        android:layout_gravity="top" />
+
+    <!-- Loading Indicator -->
+    <ProgressBar
+        android:id="@+id/progress"
+        android:layout_width="38dp"
+        android:layout_height="38dp"
+        android:layout_gravity="center"
+        android:indeterminate="true"
+        android:visibility="gone" />
+
+    <!-- Empty / Status Message -->
+    <TextView
+        android:id="@+id/message"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:fontFamily="sans-serif-medium"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:gravity="center"
+        android:textSize="15sp"
+        android:visibility="gone" />
+
+    <!-- Top Sticky Header -->
+    <LinearLayout
+        android:id="@+id/top_header_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:orientation="vertical"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <!-- Sticky Top Bar (matching All> screen) -->
+        <RelativeLayout
+            android:id="@+id/top_floating_bar"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+            <com.archos.mediacenter.video.ui.LiquidGlassLinearLayout
+                android:id="@+id/edit_info_back"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:gravity="center"
+                android:clickable="true"
+                android:focusable="true"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                app:glassBackgroundOpacity="0.12"
+                app:glassSpecularOpacity="0.60"
+                app:glassBlurLevel="1.2"
+                app:glassBorderWidth="1.2dp"
+                app:glassPrismEffect="true">
+
+                <ImageView
+                    android:id="@+id/top_btn_back_icon"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_infuse_chevron_back"
+                    app:tint="#FFFFFFFF" />
+            </com.archos.mediacenter.video.ui.LiquidGlassLinearLayout>
+
+            <TextView
+                android:id="@+id/edit_info_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:fontFamily="sans-serif-medium"
+                android:text="Edit Info"
+                android:textColor="#FFFFFFFF"
+                android:textSize="17sp"
+                android:singleLine="true" />
+        </RelativeLayout>
+
+        <!-- File Path -->
+        <TextView
+            android:id="@+id/edit_info_filepath"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:gravity="center"
+            android:fontFamily="sans-serif"
+            android:textColor="#8E929B"
+            android:textSize="12sp"
+            android:maxLines="2"
+            android:ellipsize="middle" />
+
+        <!-- Search Input + Media Type Card -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/custom_search_container"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="10dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="2dp"
+            app:cardBackgroundColor="#FF1E2029">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingStart="14dp"
+                android:paddingEnd="10dp">
+
+                <EditText
+                    android:id="@+id/custom_search_edittext"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@null"
+                    android:hint="@string/search_title"
+                    android:imeOptions="actionSearch"
+                    android:inputType="textNoSuggestions"
+                    android:singleLine="true"
+                    android:textSize="14sp"
+                    android:fontFamily="sans-serif"
+                    android:importantForAutofill="no" />
+
+                <ImageView
+                    android:id="@+id/edit_info_clear"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginEnd="8dp"
+                    android:src="@drawable/ic_player_close"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="@android:string/cancel" />
+
+                <View
+                    android:id="@+id/edit_info_divider"
+                    android:layout_width="1dp"
+                    android:layout_height="22dp"
+                    android:background="#268E929B" />
+
+                <LinearLayout
+                    android:id="@+id/edit_info_type_btn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="4dp"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <TextView
+                        android:id="@+id/edit_info_type_text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Movie"
+                        android:textSize="13.5sp"
+                        android:fontFamily="sans-serif-medium"
+                        android:textColor="#38BDF8" />
+
+                    <ImageView
+                        android:id="@+id/edit_info_type_chevron"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:layout_marginStart="4dp"
+                        android:src="@drawable/ic_chevron_down"
+                        app:tint="#38BDF8" />
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Use Raw Data Card -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/edit_info_raw_card"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="10dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="2dp"
+            app:cardBackgroundColor="#FF1E2029">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp">
+
+                <TextView
+                    android:id="@+id/edit_info_raw_text"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Use Raw Data"
+                    android:textSize="14sp"
+                    android:fontFamily="sans-serif-medium" />
+
+                <View
+                    android:id="@+id/edit_info_raw_radio"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+    </LinearLayout>
+
+</FrameLayout>

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+This is the main view of the video browser with a cover roll, a list
+category, and contents.
+-->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:fitsSystemWindows="false"
+    tools:ignore="InconsistentLayout" >
+
+    <com.archos.mediacenter.video.browser.BrowserLayout
+
+        android:id="@+id/drawer_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal"
+        android:fitsSystemWindows="false"
+        >
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+
+            <androidx.fragment.app.FragmentContainerView
+                android:id="@+id/content"
+                android:layout_alignParentTop="true"
+                android:layout_alignParentBottom="true"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <androidx.appcompat.widget.Toolbar
+                android:id="@+id/main_toolbar"
+                android:layout_alignParentTop="true"
+                android:layout_height="wrap_content"
+                android:layout_width="match_parent"
+                android:visibility="gone"
+                android:background="@color/leanback_background_transparent"
+                android:minHeight="?attr/actionBarSize"
+                app:titleTextAppearance="@style/ToolbarTitle"
+                />
+
+
+
+            <!-- Infuse Glassy Floating Bottom Dock -->
+            <include
+                layout="@layout/glass_floating_dock"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentBottom="true"
+                android:layout_centerHorizontal="true"
+                android:layout_marginBottom="20dp" />
+
+        </RelativeLayout>
+
+        <!-- The navigation drawer -->
+
+        <LinearLayout
+            android:layout_width="@dimen/categories_list_width"
+            android:id="@+id/category_container"
+            android:fitsSystemWindows="false"
+            android:layout_gravity="start"
+            android:background="@android:color/transparent"
+            android:layout_height="match_parent"
+            android:orientation="vertical" >
+
+            <!-- Modern Lucent Sidebar -->
+
+            <androidx.fragment.app.FragmentContainerView
+                android:id="@+id/category"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:name="com.archos.mediacenter.video.browser.LucentSidebarFragment"
+                />
+
+            <!-- Global resume stub retained for ID binding safety -->
+
+            <ViewStub
+                android:id="@+id/global_resume_stub"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone"
+                android:layout="@layout/browser_resume_video" />
+        </LinearLayout>
+
+        <!-- Handle category view and global resume -->
+
+
+
+        <!-- Content view at the right -->
+
+
+    </com.archos.mediacenter.video.browser.BrowserLayout >
+
+
+
+</FrameLayout>

@@ -1,0 +1,1163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.archos.mediacenter.video.player.PlayerControlsRelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/playerControllers"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:clipChildren="false"
+    android:layoutDirection="ltr"
+    tools:ignore="HardcodedText">
+
+    <!-- Help & Unlock includes for TV/lock screen compatibility -->
+    <include
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@+id/control_bar"
+        layout="@layout/player_help_overlay" />
+
+    <include
+        android:id="@+id/unlock_instructions"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="36dp"
+        layout="@layout/unlock_instructions" />
+
+    <FrameLayout
+        android:id="@+id/tv_menu_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layoutDirection="ltr">
+        <FrameLayout
+            android:id="@+id/my_recycler_view"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_gravity="top|start"
+            android:scrollbars="horizontal" />
+    </FrameLayout>
+
+    <!-- Invisible background zone to catch gestures and tap-to-show/hide -->
+    <FrameLayout
+        android:id="@+id/play_touch_zone"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center"
+        android:visibility="invisible" />
+
+    <!-- ============================================================== -->
+    <!-- TOP STATUS: Live Network Speed at top-most left (instead of OS bar) -->
+    <!-- ============================================================== -->
+    <LinearLayout
+        android:id="@+id/lucent_network_speed_container"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentStart="true"
+        android:layout_marginStart="36dp"
+        android:layout_marginTop="12dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="13dp"
+            android:layout_height="13dp"
+            android:src="@drawable/ic_network_speed"
+            android:layout_marginEnd="6dp" />
+
+        <TextView
+            android:id="@+id/lucent_tv_network_speed"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#CCFFFFFF"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:fontFamily="sans-serif-medium"
+            android:text="0 KB/s" />
+    </LinearLayout>
+
+    <!-- ============================================================== -->
+    <!-- TOP BAR: Top-Left (Close, Screen Size, PiP) & Top-Right (Settings) -->
+    <!-- ============================================================== -->
+    <RelativeLayout
+        android:id="@+id/lucent_top_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:clipToPadding="false"
+        android:clipChildren="false"
+        android:paddingStart="36dp"
+        android:paddingEnd="36dp"
+        android:paddingTop="38dp"
+        android:paddingBottom="16dp"
+        android:visibility="gone">
+
+        <!-- Top-Left Action Pill Buttons -->
+        <LinearLayout
+            android:id="@+id/lucent_top_left_group"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentTop="true"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <!-- 1. Close Button (Water like Liquid Glass) -->
+            <com.archos.mediacenter.video.ui.LiquidGlassFrameLayout
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                app:glassBackgroundOpacity="0.14"
+                app:glassSpecularOpacity="0.65"
+                app:glassBlurLevel="1.2"
+                app:glassBorderWidth="1.2dp"
+                app:glassPrismEffect="true">
+
+                <ImageButton
+                    android:id="@+id/lucent_btn_close"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/ic_player_close"
+                    android:padding="10dp"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="Close" />
+            </com.archos.mediacenter.video.ui.LiquidGlassFrameLayout>
+
+            <!-- 2. Screen Size / Aspect Ratio Button (Water like Liquid Glass) -->
+            <com.archos.mediacenter.video.ui.LiquidGlassFrameLayout
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="10dp"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                app:glassBackgroundOpacity="0.14"
+                app:glassSpecularOpacity="0.65"
+                app:glassBlurLevel="1.2"
+                app:glassBorderWidth="1.2dp"
+                app:glassPrismEffect="true">
+
+                <ImageButton
+                    android:id="@+id/format"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/ic_player_format"
+                    android:padding="9dp"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="Aspect Ratio" />
+            </com.archos.mediacenter.video.ui.LiquidGlassFrameLayout>
+
+            <!-- 3. Picture-in-Picture Button (Water like Liquid Glass) -->
+            <com.archos.mediacenter.video.ui.LiquidGlassFrameLayout
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="10dp"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                app:glassBackgroundOpacity="0.14"
+                app:glassSpecularOpacity="0.65"
+                app:glassBlurLevel="1.2"
+                app:glassBorderWidth="1.2dp"
+                app:glassPrismEffect="true">
+
+                <ImageButton
+                    android:id="@+id/lucent_btn_pip"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/ic_player_pip"
+                    android:padding="10dp"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="Picture in Picture" />
+            </com.archos.mediacenter.video.ui.LiquidGlassFrameLayout>
+
+            <!-- Hidden compatibility cutout button -->
+            <ImageButton
+                android:id="@+id/fullscreen_cutouts"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- Top-Right: Cast Button (Hidden placeholder for future) -->
+        <ImageButton
+            android:id="@+id/lucent_btn_cast"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentTop="true"
+            android:background="@drawable/player_hud_circle"
+            android:src="@drawable/ic_player_cast"
+            android:padding="9dp"
+            android:scaleType="fitCenter"
+            android:visibility="gone"
+            android:contentDescription="Cast" />
+    </RelativeLayout>
+
+    <!-- ============================================================== -->
+    <!-- CENTER CONTROLS: Water like Liquid Glass Backward, Play/Pause, Forward -->
+    <!-- ============================================================== -->
+    <!-- Mid loading spinner in center of screen -->
+    <ProgressBar
+        android:id="@+id/play_loading_spinner"
+        style="?android:attr/progressBarStyleLarge"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_centerInParent="true"
+        android:indeterminate="true"
+        android:indeterminateTint="#FFFFFFFF"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/lucent_center_controls"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:visibility="gone">
+
+        <!-- 10s Backward Button (Water like Liquid Glass) -->
+        <com.archos.mediacenter.video.ui.LiquidGlassFrameLayout
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            app:glassBackgroundOpacity="0.30"
+            app:glassSpecularOpacity="0.80"
+            app:glassBlurLevel="1.2"
+            app:glassBorderWidth="1.5dp"
+            app:glassPrismEffect="true">
+
+            <ImageButton
+                android:id="@+id/backward"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_player_replay_clean"
+                android:padding="13dp"
+                android:scaleType="fitCenter"
+                android:contentDescription="Rewind 10s" />
+        </com.archos.mediacenter.video.ui.LiquidGlassFrameLayout>
+
+        <!-- Play / Pause Container with Thin Loading Circle -->
+        <FrameLayout
+            android:id="@+id/play_pause_container"
+            android:layout_width="76dp"
+            android:layout_height="76dp"
+            android:layout_marginStart="28dp"
+            android:layout_marginEnd="28dp">
+
+            <!-- Pause / Play Button (Water like Liquid Glass) -->
+            <com.archos.mediacenter.video.ui.LiquidGlassFrameLayout
+                android:layout_width="68dp"
+                android:layout_height="68dp"
+                android:layout_gravity="center"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                app:glassBackgroundOpacity="0.30"
+                app:glassSpecularOpacity="0.80"
+                app:glassBlurLevel="1.2"
+                app:glassBorderWidth="1.5dp"
+                app:glassPrismEffect="true">
+
+                <ImageButton
+                    android:id="@+id/pause"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/ic_player_pause_crisp"
+                    android:padding="15dp"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="Play/Pause" />
+            </com.archos.mediacenter.video.ui.LiquidGlassFrameLayout>
+        </FrameLayout>
+
+        <!-- 10s Forward Button (Water like Liquid Glass) -->
+        <com.archos.mediacenter.video.ui.LiquidGlassFrameLayout
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            app:glassBackgroundOpacity="0.30"
+            app:glassSpecularOpacity="0.80"
+            app:glassBlurLevel="1.2"
+            app:glassBorderWidth="1.5dp"
+            app:glassPrismEffect="true">
+
+            <ImageButton
+                android:id="@+id/forward"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_player_forward_clean"
+                android:padding="13dp"
+                android:scaleType="fitCenter"
+                android:contentDescription="Forward 10s" />
+        </com.archos.mediacenter.video.ui.LiquidGlassFrameLayout>
+    </LinearLayout>
+
+    <!-- ============================================================== -->
+    <!-- HORIZONTAL SCRUB HUD (Top Center: Time / Duration, Progress Bar, Delta) -->
+    <!-- ============================================================== -->
+    <LinearLayout
+        android:id="@+id/lucent_scrub_hud"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="50dp"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:background="@drawable/lucent_scrub_card_bg"
+        android:paddingStart="22dp"
+        android:paddingEnd="22dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp"
+        android:minWidth="200dp"
+        android:elevation="14dp"
+        android:visibility="gone">
+
+        <!-- Line 1: Target Time / Total Duration (Normal font, slightly small) -->
+        <TextView
+            android:id="@+id/lucent_scrub_tv_time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#FFFFFFFF"
+            android:textSize="15sp"
+            android:textStyle="normal"
+            android:fontFamily="sans-serif"
+            android:text="0:00 / 0:00" />
+
+        <!-- Line 2: Progress Bar -->
+        <ProgressBar
+            android:id="@+id/lucent_scrub_progress"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="170dp"
+            android:layout_height="3dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"
+            android:max="1000"
+            android:progress="0"
+            android:progressDrawable="@drawable/lucent_scrub_progress_drawable" />
+
+        <!-- Line 3: Delta Time & Quick Forwarding Vector Icons -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/lucent_scrub_tv_delta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="#E6FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="normal"
+                android:fontFamily="sans-serif"
+                android:text="00:00" />
+
+            <ImageView
+                android:id="@+id/lucent_scrub_iv_arrows"
+                android:layout_width="22dp"
+                android:layout_height="14dp"
+                android:layout_marginStart="8dp"
+                android:src="@drawable/ic_scrub_forward"
+                android:scaleType="fitCenter"
+                android:contentDescription="Forward/Rewind" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Compatibility central play icon -->
+    <ImageView
+        android:id="@+id/central_play_icon"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+
+    <!-- ============================================================== -->
+    <!-- SEEK FRAME PREVIEW CARD (Shown while dragging seekbar)         -->
+    <!-- ============================================================== -->
+    <include layout="@layout/player_seek_preview_card" />
+
+    <!-- ============================================================== -->
+    <!-- BOTTOM BAR: Title, Actions (Cast, Queue) & Timeline Seekbar     -->
+    <!-- ============================================================== -->
+    <LinearLayout
+        android:id="@+id/control_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:paddingStart="36dp"
+        android:paddingEnd="36dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="24dp"
+        android:orientation="vertical"
+        android:descendantFocusability="blocksDescendants"
+        android:visibility="gone">
+
+        <!-- Row 1: Movie Title (left) & Actions (right: Cast, Queue) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="bottom"
+            android:layout_marginBottom="6dp">
+
+            <!-- Movie / Series Title & Episode Subtitle -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="16dp"
+                android:layout_marginBottom="4dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/lucent_player_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="17sp"
+                    android:textStyle="bold"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:text="" />
+
+                <TextView
+                    android:id="@+id/lucent_player_subtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:textColor="#CCFFFFFF"
+                    android:textSize="12sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:visibility="gone"
+                    android:text="" />
+            </LinearLayout>
+
+            <!-- Two Buttons Capsule: Settings, Playback Queue (Optical Liquid Glass Capsule) -->
+            <com.archos.mediacenter.video.ui.LiquidGlassLinearLayout
+                android:id="@+id/lucent_bottom_actions"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:clickable="true"
+                android:focusable="false"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                app:glassBackgroundOpacity="0.14"
+                app:glassSpecularOpacity="0.65"
+                app:glassBlurLevel="1.2"
+                app:glassBorderWidth="1.2dp"
+                app:glassPrismEffect="true">
+
+                <!-- 1. Settings -->
+                <ImageButton
+                    android:id="@+id/lucent_btn_settings"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/ic_player_settings"
+                    android:padding="7dp"
+                    android:scaleType="fitCenter"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="Settings" />
+
+                <!-- 2. Playback Queue -->
+                <ImageButton
+                    android:id="@+id/lucent_btn_queue"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:layout_marginStart="8dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/ic_player_queue"
+                    android:padding="7dp"
+                    android:scaleType="fitCenter"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="Playback Queue" />
+            </com.archos.mediacenter.video.ui.LiquidGlassLinearLayout>
+        </LinearLayout>
+
+        <!-- Timeline Bar Container (Seekbar + Time readouts, hidden during starting loading) -->
+        <LinearLayout
+            android:id="@+id/lucent_timeline_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Row 2: Seekbar Timecontroller -->
+            <com.archos.mediacenter.utils.seekbar.ArchosProgressSlider
+                android:id="@+id/seek_progress"
+                style="@style/PlayerSliderHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="28dp"
+                android:thumb="@null"
+                android:splitTrack="false"
+                android:paddingStart="0dp"
+                android:paddingEnd="0dp"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp" />
+
+            <!-- Row 3: Current Time (left) and Remaining Time in Minus (right) -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp">
+
+                <TextView
+                    android:id="@+id/time_current"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:textColor="#B3FFFFFF"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:text="0:00" />
+
+                <ProgressBar
+                    android:id="@+id/seek_state"
+                    style="?android:attr/progressBarStyleSmallTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_toEndOf="@id/time_current"
+                    android:layout_marginStart="6dp"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/time"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:textColor="#B3FFFFFF"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:text="-0:00" />
+            </RelativeLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- TOP-CENTER HUD OSD (Shows Volume, Brightness, Screen Size at Top Center) -->
+    <TextView
+        android:id="@+id/osd_top_center"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="52dp"
+        android:background="@drawable/player_hud_capsule"
+        android:gravity="center"
+        android:drawablePadding="10dp"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        android:paddingTop="9dp"
+        android:paddingBottom="9dp"
+        android:textColor="#FFFFFFFF"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:elevation="12dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/osd_left"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/osd_right"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+
+        <!-- ============================================================== -->
+    <!-- SETTINGS FLOATING POPOVER (Infuse / iOS Style)                 -->
+    <!-- ============================================================== -->
+    <FrameLayout
+        android:id="@+id/lucent_settings_drawer_root"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        android:clickable="true"
+        android:focusable="true">
+
+        <!-- Scrim to dismiss on click outside -->
+        <View
+            android:id="@+id/lucent_settings_scrim"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#40000000" />
+
+        <!-- Floating Popover Card (Anchored bottom-right above HUD button, Optical Liquid Glass) -->
+        <com.archos.mediacenter.video.ui.LiquidGlassFrameLayout
+            android:id="@+id/lucent_settings_panel"
+            android:layout_width="268dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_marginEnd="36dp"
+            android:layout_marginBottom="64dp"
+            android:elevation="16dp"
+            android:clipToPadding="false"
+            android:clipChildren="false"
+            app:glassCornerRadius="18dp"
+            app:glassBorderWidth="1.2dp"
+            app:glassBlurLevel="1.2"
+            app:glassBackgroundOpacity="0.16"
+            app:glassSpecularOpacity="0.65"
+            app:glassPrismEffect="true">
+
+            <!-- 1. MAIN MENU (6 rows with hairline dividers matching Homepage Dropdown) -->
+            <LinearLayout
+                android:id="@+id/settings_main_menu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp">
+
+                <!-- Row 1: Volume Boost -->
+                <LinearLayout
+                    android:id="@+id/row_setting_volume_boost"
+                    style="@style/LucentSettingRow">
+                    <ImageView
+                        style="@style/LucentSettingIcon"
+                        android:src="@drawable/ic_settings_volume_boost" />
+                    <TextView
+                        android:id="@+id/tv_setting_volume_label"
+                        style="@style/LucentSettingTitle"
+                        android:text="Volume Boost" />
+                    <ImageView
+                        style="@style/LucentSettingChevron"
+                        android:src="@drawable/ic_chevron_right" />
+                </LinearLayout>
+
+                <!-- Hairline Divider -->
+                <View
+                    android:id="@+id/div_setting_1"
+                    style="@style/LucentSettingDivider" />
+
+                <!-- Row 2: Playback Speed -->
+                <LinearLayout
+                    android:id="@+id/row_setting_speed"
+                    style="@style/LucentSettingRow">
+                    <ImageView
+                        style="@style/LucentSettingIcon"
+                        android:src="@drawable/ic_settings_speed" />
+                    <TextView
+                        android:id="@+id/tv_setting_speed_label"
+                        style="@style/LucentSettingTitle"
+                        android:text="Playback Speed" />
+                    <ImageView
+                        style="@style/LucentSettingChevron"
+                        android:src="@drawable/ic_chevron_right" />
+                </LinearLayout>
+
+                <!-- Hairline Divider -->
+                <View
+                    android:id="@+id/div_setting_2"
+                    style="@style/LucentSettingDivider" />
+
+                <!-- Row 3: Audio Track (e.g. English - AAC 5.1) -->
+                <LinearLayout
+                    android:id="@+id/row_setting_audio"
+                    style="@style/LucentSettingRow">
+                    <ImageView
+                        style="@style/LucentSettingIcon"
+                        android:src="@drawable/ic_settings_audio" />
+                    <TextView
+                        android:id="@+id/tv_setting_audio_label"
+                        style="@style/LucentSettingTitle"
+                        android:text="Audio" />
+                    <ImageView
+                        style="@style/LucentSettingChevron"
+                        android:src="@drawable/ic_chevron_right" />
+                </LinearLayout>
+
+                <!-- Hairline Divider -->
+                <View
+                    android:id="@+id/div_setting_3"
+                    style="@style/LucentSettingDivider" />
+
+                <!-- Row 4: Subtitles (e.g. English / Off) -->
+                <LinearLayout
+                    android:id="@+id/row_setting_subtitles"
+                    style="@style/LucentSettingRow">
+                    <ImageView
+                        style="@style/LucentSettingIcon"
+                        android:src="@drawable/ic_settings_subtitles" />
+                    <TextView
+                        android:id="@+id/tv_setting_subtitles_label"
+                        style="@style/LucentSettingTitle"
+                        android:text="Subtitles" />
+                    <ImageView
+                        style="@style/LucentSettingChevron"
+                        android:src="@drawable/ic_chevron_right" />
+                </LinearLayout>
+
+                <!-- Hairline Divider -->
+                <View
+                    android:id="@+id/div_setting_4"
+                    style="@style/LucentSettingDivider" />
+
+                <!-- Row 5: Lock Screen -->
+                <LinearLayout
+                    android:id="@+id/row_setting_lock"
+                    style="@style/LucentSettingRow">
+                    <ImageView
+                        style="@style/LucentSettingIcon"
+                        android:src="@drawable/ic_player_lock" />
+                    <TextView
+                        style="@style/LucentSettingTitle"
+                        android:text="Lock Screen" />
+                </LinearLayout>
+
+                <!-- Hairline Divider -->
+                <View
+                    android:id="@+id/div_setting_5"
+                    style="@style/LucentSettingDivider" />
+
+                <!-- Row 6: Advanced Options -->
+                <LinearLayout
+                    android:id="@+id/row_setting_advanced"
+                    style="@style/LucentSettingRow">
+                    <ImageView
+                        style="@style/LucentSettingIcon"
+                        android:src="@drawable/ic_player_settings" />
+                    <TextView
+                        style="@style/LucentSettingTitle"
+                        android:text="Advanced Options" />
+                    <ImageView
+                        style="@style/LucentSettingChevron"
+                        android:src="@drawable/ic_chevron_right" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 2. SUB-VIEW: Playback Speed -->
+            <LinearLayout
+                android:id="@+id/sub_view_speed"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:visibility="gone">
+
+                <!-- Header: Back to main menu -->
+                <LinearLayout
+                    android:id="@+id/btn_back_speed"
+                    style="@style/LucentSettingRow">
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:src="@drawable/ic_chevron_left"
+                        android:scaleType="fitCenter" />
+                    <TextView
+                        style="@style/LucentSettingTitle"
+                        android:layout_marginStart="8dp"
+                        android:textStyle="bold"
+                        android:text="Playback Speed" />
+                </LinearLayout>
+
+                <View style="@style/LucentSettingDivider" />
+
+                <!-- Speed Options Container -->
+                <LinearLayout
+                    android:id="@+id/container_speed_options"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+            <!-- 3. SUB-VIEW: Audio Tracks -->
+            <LinearLayout
+                android:id="@+id/sub_view_audio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:visibility="gone">
+
+                <!-- Header: Back to main menu -->
+                <LinearLayout
+                    android:id="@+id/btn_back_audio"
+                    style="@style/LucentSettingRow">
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:src="@drawable/ic_chevron_left"
+                        android:scaleType="fitCenter" />
+                    <TextView
+                        style="@style/LucentSettingTitle"
+                        android:layout_marginStart="8dp"
+                        android:textStyle="bold"
+                        android:text="Audio Tracks" />
+                </LinearLayout>
+
+                <View style="@style/LucentSettingDivider" />
+
+                <ScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:maxHeight="240dp"
+                    android:scrollbars="vertical">
+                    <LinearLayout
+                        android:id="@+id/container_sub_audio_tracks"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </ScrollView>
+            </LinearLayout>
+
+            <!-- 4. SUB-VIEW: Subtitles -->
+            <LinearLayout
+                android:id="@+id/sub_view_subtitles"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:visibility="gone">
+
+                <!-- Header: Back to main menu -->
+                <LinearLayout
+                    android:id="@+id/btn_back_subtitles"
+                    style="@style/LucentSettingRow">
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:src="@drawable/ic_chevron_left"
+                        android:scaleType="fitCenter" />
+                    <TextView
+                        style="@style/LucentSettingTitle"
+                        android:layout_marginStart="8dp"
+                        android:textStyle="bold"
+                        android:text="Subtitles" />
+                </LinearLayout>
+
+                <View style="@style/LucentSettingDivider" />
+
+                <ScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:maxHeight="240dp"
+                    android:scrollbars="vertical">
+                    <LinearLayout
+                        android:id="@+id/container_sub_subtitle_tracks"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </ScrollView>
+            </LinearLayout>
+
+            <!-- 5. SUB-VIEW: Volume Boost -->
+            <LinearLayout
+                android:id="@+id/sub_view_volume_boost"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:visibility="gone">
+
+                <!-- Header: Back to main menu -->
+                <LinearLayout
+                    android:id="@+id/btn_back_volume_boost"
+                    style="@style/LucentSettingRow">
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:src="@drawable/ic_chevron_left"
+                        android:scaleType="fitCenter" />
+                    <TextView
+                        style="@style/LucentSettingTitle"
+                        android:layout_marginStart="8dp"
+                        android:textStyle="bold"
+                        android:text="Volume Boost" />
+                </LinearLayout>
+
+                <View style="@style/LucentSettingDivider" />
+
+                <!-- Volume Boost Options Container -->
+                <LinearLayout
+                    android:id="@+id/container_volume_boost_options"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+            <!-- 6. SUB-VIEW: Advanced Options -->
+            <LinearLayout
+                android:id="@+id/sub_view_advanced"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="6dp"
+                android:paddingBottom="14dp"
+                android:visibility="gone">
+
+                <!-- Header: Back to main menu -->
+                <LinearLayout
+                    android:id="@+id/btn_back_advanced"
+                    style="@style/LucentSettingRow">
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:src="@drawable/ic_chevron_left"
+                        android:scaleType="fitCenter" />
+                    <TextView
+                        style="@style/LucentSettingTitle"
+                        android:layout_marginStart="8dp"
+                        android:textStyle="bold"
+                        android:text="Advanced Options" />
+                </LinearLayout>
+
+                <View style="@style/LucentSettingDivider" />
+
+                <!-- Audio Delay -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingStart="18dp"
+                    android:layout_marginTop="8dp"
+                    android:text="Audio Delay"
+                    android:textColor="#B3FFFFFF"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="36dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginStart="18dp"
+                    android:layout_marginEnd="18dp"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/player_hud_capsule"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp">
+
+                    <Button
+                        android:id="@+id/btn_pop_audio_minus"
+                        style="@style/LucentPlayerStepButton"
+                        android:layout_width="44dp"
+                        android:layout_height="28dp"
+                        android:text="-" />
+
+                    <TextView
+                        android:id="@+id/tv_pop_audio_delay_val"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="+0.0s"
+                        android:textColor="#FFFFFFFF"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/btn_pop_audio_plus"
+                        style="@style/LucentPlayerStepButton"
+                        android:layout_width="44dp"
+                        android:layout_height="28dp"
+                        android:text="+" />
+                </LinearLayout>
+
+                <!-- Subtitle Delay -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingStart="18dp"
+                    android:layout_marginTop="10dp"
+                    android:text="Subtitle Delay"
+                    android:textColor="#B3FFFFFF"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="36dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginStart="18dp"
+                    android:layout_marginEnd="18dp"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/player_hud_capsule"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp">
+
+                    <Button
+                        android:id="@+id/btn_pop_sub_minus"
+                        style="@style/LucentPlayerStepButton"
+                        android:layout_width="44dp"
+                        android:layout_height="28dp"
+                        android:text="-" />
+
+                    <TextView
+                        android:id="@+id/tv_pop_sub_delay_val"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="+0.0s"
+                        android:textColor="#FFFFFFFF"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/btn_pop_sub_plus"
+                        style="@style/LucentPlayerStepButton"
+                        android:layout_width="44dp"
+                        android:layout_height="28dp"
+                        android:text="+" />
+                </LinearLayout>
+
+                <!-- Audio Passthrough -->
+                <LinearLayout
+                    style="@style/LucentSettingRow"
+                    android:layout_marginTop="8dp">
+                    <TextView
+                        style="@style/LucentSettingTitle"
+                        android:text="Audio Passthrough" />
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/switch_pop_passthrough"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.archos.mediacenter.video.ui.LiquidGlassFrameLayout>
+    </FrameLayout>
+
+    <!-- ============================================================== -->
+    <!-- PLAYBACK QUEUE FLOATING POPOVER (Infuse / Liquid Glass Style)  -->
+    <!-- ============================================================== -->
+    <FrameLayout
+        android:id="@+id/lucent_queue_drawer_root"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        android:clickable="true"
+        android:focusable="true">
+
+        <!-- Scrim to dismiss on click outside -->
+        <View
+            android:id="@+id/lucent_queue_scrim"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#40000000" />
+
+        <!-- Floating Popover Card (Anchored bottom-right above HUD queue button, exact copy of settings card) -->
+        <FrameLayout
+            android:id="@+id/lucent_queue_panel"
+            android:layout_width="280dp"
+            android:layout_height="320dp"
+            android:layout_gravity="bottom|end"
+            android:layout_marginEnd="36dp"
+            android:layout_marginBottom="64dp"
+            android:background="@drawable/player_settings_card_thick_glass"
+            android:elevation="14dp"
+            android:clipToPadding="false"
+            android:clipChildren="false">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp">
+
+                <!-- Queue Header -->
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:id="@+id/tv_queue_title"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Playback Queue"
+                            android:textColor="#FFFFFFFF"
+                            android:textSize="14.5sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tv_queue_count"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:text=""
+                            android:textColor="#80FFFFFF"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <ImageButton
+                        android:id="@+id/btn_queue_close"
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:src="@drawable/ic_player_close"
+                        android:padding="5dp"
+                        android:scaleType="fitCenter"
+                        android:contentDescription="Close" />
+                </RelativeLayout>
+
+                <!-- Thin separator line -->
+                <View
+                    android:id="@+id/queue_divider"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#20FFFFFF"
+                    android:layout_marginBottom="6dp" />
+
+                <!-- Empty State Message -->
+                <TextView
+                    android:id="@+id/tv_queue_empty"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:text="No upcoming videos in queue"
+                    android:textColor="#80FFFFFF"
+                    android:textSize="13sp"
+                    android:visibility="gone" />
+
+                <!-- Queue Items RecyclerView -->
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recycler_queue_items"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:overScrollMode="never"
+                    android:scrollbars="none" />
+            </LinearLayout>
+        </FrameLayout>
+    </FrameLayout>
+
+</com.archos.mediacenter.video.player.PlayerControlsRelativeLayout>

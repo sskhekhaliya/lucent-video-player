@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lucent Side Bar Glass Surface - Dark Mode (Physics-inspired deep smoked glass, high opacity) -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Outer Specular Glass Rim Highlight (VisionOS style) -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners
+                android:topRightRadius="28dp"
+                android:bottomRightRadius="28dp"
+                android:topLeftRadius="0dp"
+                android:bottomLeftRadius="0dp" />
+            <stroke
+                android:width="1.2dp"
+                android:color="#4DFFFFFF" />
+            <solid android:color="#F013151B" />
+        </shape>
+    </item>
+    <!-- Deep Smoked Glass Gradient Fill with top skylight refraction -->
+    <item
+        android:top="1dp"
+        android:bottom="1dp"
+        android:left="0dp"
+        android:right="1.2dp">
+        <shape android:shape="rectangle">
+            <corners
+                android:topRightRadius="27dp"
+                android:bottomRightRadius="27dp"
+                android:topLeftRadius="0dp"
+                android:bottomLeftRadius="0dp" />
+            <gradient
+                android:type="linear"
+                android:angle="270"
+                android:startColor="#F520232C"
+                android:centerColor="#F214161E"
+                android:endColor="#F80B0C11" />
+        </shape>
+    </item>
+</layer-list>

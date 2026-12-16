@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="22dp"
+    android:height="22dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Modern iOS/Apple style 3-bar menu icon with subtle rhythm -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M3,6h18c0.66,0 1.2,-0.54 1.2,-1.2s-0.54,-1.2 -1.2,-1.2H3c-0.66,0 -1.2,0.54 -1.2,1.2S2.34,6 3,6zm0,7h13c0.66,0 1.2,-0.54 1.2,-1.2s-0.54,-1.2 -1.2,-1.2H3c-0.66,0 -1.2,0.54 -1.2,1.2S2.34,13 3,13zm0,7h18c0.66,0 1.2,-0.54 1.2,-1.2s-0.54,-1.2 -1.2,-1.2H3c-0.66,0 -1.2,0.54 -1.2,1.2S2.34,20 3,20z" />
+</vector>

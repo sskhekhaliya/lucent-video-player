@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="44dp"
+    android:height="44dp"
+    android:viewportWidth="44"
+    android:viewportHeight="44">
+    <!-- Gradient / solid circular background -->
+    <path
+        android:fillColor="#FF2A2E3D"
+        android:pathData="M22,22m-22,0a22,22 0 1,0 44,0a22,22 0 1,0 -44,0" />
+    <!-- User Person Head -->
+    <path
+        android:fillColor="#FF8E929B"
+        android:pathData="M22,12c2.76,0 5,2.24 5,5s-2.24,5 -5,5 -5,-2.24 -5,-5 2.24,-5 5,-5z" />
+    <!-- User Person Shoulders -->
+    <path
+        android:fillColor="#FF8E929B"
+        android:pathData="M22,24c-5.33,0 -11,2.67 -11,8v2h22v-2c0,-5.33 -5.67,-8 -11,-8z" />
+</vector>

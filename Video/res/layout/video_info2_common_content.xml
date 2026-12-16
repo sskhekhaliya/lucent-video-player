@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<com.github.ksoichiro.android.observablescrollview.ObservableScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:id="@+id/scrollView" >
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/scroll_content"
+        android:orientation="vertical">
+
+        <!-- Infuse Hero Detail Header (Backdrop overlap, Title/Logo, Meta Line, Big Play Pill, Actions, Synopsis, Ratings) -->
+        <include
+            layout="@layout/infuse_hero_detail_header" />
+
+        <!-- Hidden Legacy Containers kept for View binding compatibility -->
+        <FrameLayout
+            android:id="@+id/poster_action_container"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:visibility="gone">
+            <include layout="@layout/video_info2_action_poster_layout"/>
+        </FrameLayout>
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/buttons_container"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:visibility="gone">
+            <Button
+                android:id="@+id/scrap_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+            <Button
+                android:id="@+id/index_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </androidx.cardview.widget.CardView>
+
+        <include
+            android:id="@+id/scraper_plot_container"
+            layout="@layout/video_info2_scraper_plot"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <HorizontalScrollView
+            android:id="@+id/source_container"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:visibility="gone">
+            <LinearLayout
+                android:id="@+id/source_layout"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+
+        <include
+            android:id="@+id/scraper_container"
+            layout="@layout/video_info2_scraper"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <include
+            android:id="@+id/subtitles_container"
+            layout="@layout/video_info2_subtitles"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <include
+            android:id="@+id/info_file_container"
+            layout="@layout/video_info2_file"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="28dp"
+            android:layout_marginBottom="48dp" />
+
+    </LinearLayout>
+</com.github.ksoichiro.android.observablescrollview.ObservableScrollView>

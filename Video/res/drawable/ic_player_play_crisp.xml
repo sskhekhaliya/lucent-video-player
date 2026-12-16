@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Clean, bold crisp play triangle -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M16,10 L36,24 L16,38 Z"/>
+</vector>

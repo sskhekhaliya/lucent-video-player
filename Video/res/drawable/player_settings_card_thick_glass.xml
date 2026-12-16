@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Thick Frosted Optical Acrylic/Glass Surface with Specular Rim and Deep Smoked Glow -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Outer specular glass rim highlight -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="22dp" />
+            <solid android:color="#4DFFFFFF" />
+        </shape>
+    </item>
+    <!-- Deep smoked optical glass body with 1dp bevel inset -->
+    <item
+        android:top="1dp"
+        android:bottom="1dp"
+        android:left="1dp"
+        android:right="1dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="21dp" />
+            <gradient
+                android:type="linear"
+                android:angle="270"
+                android:startColor="#EA25272E"
+                android:centerColor="#F01B1C20"
+                android:endColor="#F4121215" />
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,10 @@
+# Copy this file to local.properties and fill in your own paths and API keys.
+# Never commit local.properties or google-services.json!
+
+sdk.dir=C\:\\Users\\YOUR_USER\\AppData\\Local\\Android\\Sdk
+
+# Required for metadata & subtitle features
+tmdb_api_key=YOUR_TMDB_API_KEY
+trakt_api_key=YOUR_TRAKT_API_KEY
+trakt_api_secret=YOUR_TRAKT_API_SECRET
+opensubtitles_api_key=YOUR_OPENSUBTITLES_API_KEY

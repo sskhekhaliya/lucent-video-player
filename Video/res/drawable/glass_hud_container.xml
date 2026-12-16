@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Player HUD Bottom Bar Frosted Container (Strictly Dark Glass) -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="24dp" />
+            <solid android:color="@color/glass_hud_dark_bg" />
+            <stroke
+                android:width="1dp"
+                android:color="@color/glass_hud_stroke" />
+        </shape>
+    </item>
+</layer-list>

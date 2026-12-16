@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Two clean pause vertical bars -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M14,11 L20,11 C20.55,11 21,11.45 21,12 L21,36 C21,36.55 20.55,37 20,37 L14,37 C13.45,37 13,36.55 13,36 L13,12 C13,11.45 13.45,11 14,11 Z"/>
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M28,11 L34,11 C34.55,11 35,11.45 35,12 L35,36 C35,36.55 34.55,37 34,37 L28,37 C27.45,37 27,36.55 27,36 L27,12 C27,11.45 27.45,11 28,11 Z"/>
+</vector>

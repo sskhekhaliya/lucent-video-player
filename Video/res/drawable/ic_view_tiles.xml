@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Top Row / Tile -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M5,5h14c0.83,0 1.5,0.67 1.5,1.5s-0.67,1.5 -1.5,1.5H5C4.17,8 3.5,7.33 3.5,6.5S4.17,5 5,5z" />
+    <!-- Middle Row / Tile -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M5,10.5h14c0.83,0 1.5,0.67 1.5,1.5s-0.67,1.5 -1.5,1.5H5c-0.83,0 -1.5,-0.67 -1.5,-1.5s0.67,-1.5 1.5,-1.5z" />
+    <!-- Bottom Row / Tile -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M5,16h14c0.83,0 1.5,0.67 1.5,1.5s-0.67,1.5 -1.5,1.5H5c-0.83,0 -1.5,-0.67 -1.5,-1.5s0.67,-1.5 1.5,-1.5z" />
+</vector>

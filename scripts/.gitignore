@@ -1,0 +1,4 @@
+service_account.json
+firebase-service-account.json
+*firebase-adminsdk*.json
+__pycache__/

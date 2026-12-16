@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark vignette: transparent at top (#00000000), smoothly fading into dark canvas base (#FF0B0C10) at bottom -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:startColor="#00000000"
+        android:centerColor="#B30B0C10"
+        android:endColor="#FF0B0C10"
+        android:type="linear" />
+</shape>

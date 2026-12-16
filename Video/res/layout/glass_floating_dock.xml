@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Floating Navigation Dock with Liquid Glass Optical Refraction (Infuse / VisionOS Style) -->
+<com.archos.mediacenter.video.ui.LiquidGlassLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/floating_nav_dock"
+    android:layout_width="wrap_content"
+    android:layout_height="56dp"
+    android:orientation="horizontal"
+    android:gravity="center"
+    android:paddingStart="14dp"
+    android:paddingEnd="14dp"
+    android:paddingTop="5dp"
+    android:paddingBottom="5dp"
+    android:layout_marginBottom="24dp"
+    android:layout_gravity="bottom|center_horizontal"
+    android:elevation="14dp"
+    app:glassBackgroundOpacity="0.12"
+    app:glassSpecularOpacity="0.60"
+    app:glassBlurLevel="1.2"
+    app:glassCornerRadius="999dp"
+    app:glassBorderWidth="1.2dp"
+    app:glassPrismEffect="true">
+
+    <!-- Tab 1: Play / Home -->
+    <FrameLayout
+        android:id="@+id/nav_tab_home"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="@drawable/nothing_dock_tab_active_bg"
+        android:clickable="true"
+        android:focusable="true">
+
+        <ImageView
+            android:id="@+id/nav_icon_home"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_infuse_dock_play"
+            android:contentDescription="Play" />
+    </FrameLayout>
+
+    <Space
+        android:layout_width="16dp"
+        android:layout_height="match_parent" />
+
+    <!-- Tab 2: Search -->
+    <FrameLayout
+        android:id="@+id/nav_tab_search"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="@android:color/transparent"
+        android:clickable="true"
+        android:focusable="true">
+
+        <ImageView
+            android:id="@+id/nav_icon_search"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_nothing_search"
+            android:contentDescription="Search" />
+    </FrameLayout>
+
+    <Space
+        android:layout_width="16dp"
+        android:layout_height="match_parent" />
+
+    <!-- Tab 3: Folder / Files -->
+    <FrameLayout
+        android:id="@+id/nav_tab_files"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="@android:color/transparent"
+        android:clickable="true"
+        android:focusable="true">
+
+        <ImageView
+            android:id="@+id/nav_icon_files"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_nothing_library"
+            android:contentDescription="Folder" />
+    </FrameLayout>
+
+    <Space
+        android:layout_width="16dp"
+        android:layout_height="match_parent" />
+
+    <!-- Tab 4: Setting -->
+    <FrameLayout
+        android:id="@+id/nav_tab_settings"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="@android:color/transparent"
+        android:clickable="true"
+        android:focusable="true">
+
+        <ImageView
+            android:id="@+id/nav_icon_settings"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_cog_outline"
+            android:contentDescription="Setting" />
+    </FrameLayout>
+
+</com.archos.mediacenter.video.ui.LiquidGlassLinearLayout>

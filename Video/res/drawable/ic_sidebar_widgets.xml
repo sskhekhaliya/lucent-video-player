@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="22dp"
+    android:height="22dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Widgets Dashboard (4 rounded tiles) -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M4,4h6c1.1,0 2,0.9 2,2v4c0,1.1 -0.9,2 -2,2H4c-1.1,0 -2,-0.9 -2,-2V6c0,-1.1 0.9,-2 2,-2zm10,0h6c1.1,0 2,0.9 2,2v6c0,1.1 -0.9,2 -2,2h-6c-1.1,0 -2,-0.9 -2,-2V6c0,-1.1 0.9,-2 2,-2zM4,14h6c1.1,0 2,0.9 2,2v4c0,1.1 -0.9,2 -2,2H4c-1.1,0 -2,-0.9 -2,-2v-4c0,-1.1 0.9,-2 2,-2zm10,2h6c1.1,0 2,0.9 2,2v2c0,1.1 -0.9,2 -2,2h-6c-1.1,0 -2,-0.9 -2,-2v-2c0,-1.1 0.9,-2 2,-2z" />
+</vector>

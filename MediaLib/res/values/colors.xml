@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2009 The Android Open Source Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+
+<resources>
+
+    <!-- New colors for 2014 Material revamp -->
+
+    <color name="lightblue200">#81d4fa</color>
+    <color name="lightblue400">#29b6f6</color>
+    <color name="lightblue500">#03a9f4</color>
+    <color name="lightblue600">#039be5</color>
+    <color name="lightblue700">#0288d1</color>
+    <color name="lightblue800">#0277bd</color>
+    <color name="lightblue900">#01579b</color>
+    <color name="lightblue900_alpha50">#8001579b</color>
+    <color name="white_alpha">#20ffffff</color>
+
+    <color name="lightblueA200">#448AFF</color>
+    <color name="lightblueA700">#2962FF</color>
+
+    <color name="green700">#388E3C</color>
+    <color name="leanback_background_transparent">#CC0B0C10</color>
+
+    <color name="leanback_background">#ff0b0c10</color>
+    <color name="leanback_background_black">#ff000000</color>
+    <color name="leanback_side">#ff12141d</color>
+    <color name="leanback_side_black">@color/lightgrey</color>
+    <color name="leanback_details_background">#ff12141d</color>
+    <color name="leanback_details_background_black">#ff363636</color>
+
+    <color name="error_text_over_blue_background">#ff5533</color>
+
+    <color name="leanback_discreet_text_over_background">#ff074395</color>
+
+    <color name="leanback_no_episode_watched">#ff505050</color>
+    <color name="leanback_n_episodes_watched">#ff40a040</color>
+    <color name="leanback_all_episodes_watched">@color/lightblue900</color>
+
+    <color name="leanback_very_dark_dim_for_background_manager">#E0000000</color>
+
+    <!-- ___________________________________ -->
+
+    <color name="my_holo_blue_very_dark">#ff12141d</color>
+    <color name="my_holo_blue_very_dark_dimmed">#2012141d</color>
+    <color name="default_icon_background">#1038BDF8</color>
+    <color name="default_icon_background_no_alpha">#ff12141d</color>
+    <color name="default_icons_color_filter">#ff508090</color> <!-- not used anymore in Video -->
+
+    <color name="appwidget_text">#ffffffff</color>
+    <color name="white_text">#ffffffff</color>
+    <color name="grey_text">#ff909090</color>
+    <color name="gray_background">#ff606060</color>
+
+    <color name="transparent_white">#33ffffff</color>
+    <color name="transparent_white_25">#25ffffff</color>
+    <color name="transparent_white_list_divider">#22ffffff</color>
+
+    <!-- Background color for currently dragged item in playlist edit mode. -->
+    <color name="dragndrop_background">@color/my_holo_blue_very_dark</color>
+    
+    <color name="list_item_background_grey">#20000000</color>
+
+    <color name="grid_item_background">#ff12141d</color>
+
+    <color name="video_info_list_item_background">#10ffffff</color>
+    
+    <color name="video_info_next_prev_button_focused">#3333b5e5</color>
+    <color name="video_info_next_prev_button_pressed">#8033b5e5</color>
+    
+    <color name="help_overlay_button_normal">#ff2498e0</color>
+    <color name="help_overlay_button_selected">#ff62acdb</color>
+    <color name="help_overlay_button_pressed">#ffabc8db</color>
+
+    <color name="transparent_grey">#AA37474F</color>
+    <color name="lightgrey">#363636</color>
+
+    <!-- Theme-aware colors (use these instead of hard-coded values) -->
+    <color name="theme_primary_blue">@color/lightblue500</color>
+    <color name="theme_primary_black">@color/lightgrey</color>
+    <color name="theme_primary_blue_alpha50">@color/lightblue900_alpha50</color>
+    <color name="theme_primary_black_alpha50">#80363636</color>
+    <color name="theme_accent_blue">@color/lightblue400</color>
+    <color name="theme_accent_black">#ff909090</color>
+    
+    <color name="theme_background_blue">@color/glass_light_base</color>
+    <color name="theme_background_black">@color/glass_dark_base</color>
+    
+    <color name="theme_toolbar_blue">@color/glass_light_surface_elevated</color>
+    <color name="theme_toolbar_black">@color/glass_dark_surface_elevated</color>
+    
+    <color name="theme_header_blue">@color/glass_light_surface</color>
+    <color name="theme_header_black">@color/glass_dark_surface</color>
+    
+    <color name="theme_details_primary_blue">@color/glass_light_surface_elevated</color>
+    <color name="theme_details_primary_black">@color/glass_dark_surface_elevated</color>
+    
+    <color name="theme_details_secondary_blue">@color/glass_light_surface_subtle</color>
+    <color name="theme_details_secondary_black">@color/glass_dark_surface_subtle</color>
+    
+    <color name="theme_grid_item_blue">@color/glass_light_card</color>
+    <color name="theme_grid_item_black">@color/glass_dark_card</color>
+    
+    <color name="theme_category_selector_blue">@color/glass_light_accent</color>
+    <color name="theme_category_selector_black">@color/glass_dark_accent</color>
+    
+    <color name="theme_list_pressed_blue">@color/glass_light_accent_glow</color>
+    <color name="theme_list_pressed_black">@color/glass_dark_accent_glow</color>
+    
+    <color name="theme_list_focused_blue">@color/glass_light_accent</color>
+    <color name="theme_list_focused_black">@color/glass_dark_accent</color>
+    
+    <color name="theme_rescan_blue">#ff2e7d32</color>
+    <color name="theme_rescan_black">#ff1b5e20</color>
+    
+    <!-- Private mode colors - themed for blue and black themes -->
+    <color name="theme_private_mode_blue">#E6E2E8F0</color>
+    <color name="theme_private_mode_black">#FF0B0C10</color>
+    
+    <color name="theme_gradient_start_blue">@color/glass_light_base</color>
+    <color name="theme_gradient_start_black">@color/glass_dark_base</color>
+    <color name="theme_gradient_end_blue">#FFE2E8F0</color>
+    <color name="theme_gradient_end_black">@color/glass_dark_base_elevated</color>
+    
+    <color name="theme_search_affordance_blue">@color/glass_light_accent</color>
+    <color name="theme_search_affordance_black">@color/glass_dark_accent</color>
+    
+    <!-- Centralized UI accent colors - change these to theme the entire app (e.g., yellow theme) -->
+    <!-- These are currently blue but can be changed to any accent color for future theming -->
+    <color name="ui_accent_primary">@color/lightblue500</color>      <!-- Main accent (primary buttons, highlights) -->
+    <color name="ui_accent_secondary">@color/lightblue400</color>    <!-- Secondary accent (progress bars, sliders) -->
+    <color name="ui_accent_dark">@color/lightblue900</color>         <!-- Dark accent (backgrounds, headers) -->
+    <color name="ui_accent_medium">@color/lightblue700</color>       <!-- Medium accent (resume bars, indicators) -->
+    <color name="ui_accent_light">@color/lightblue200</color>        <!-- Light accent (subtle highlights) -->
+    <color name="ui_accent_alpha50">@color/lightblue900_alpha50</color> <!-- Semi-transparent accent -->
+    <color name="ui_selector">@color/lightblue800</color>            <!-- Selector/focus highlight -->
+    <color name="ui_text_accent">@color/lightblue500</color>         <!-- Accent text color -->
+
+    <!-- ======================================================== -->
+    <!-- INFUSE DUAL-THEME GLASSMORPHIC DESIGN TOKENS (GlassTheme) -->
+    <!-- ======================================================== -->
+
+    <!-- Dark Glass Mode Tokens -->
+    <color name="glass_dark_base">#0B0C10</color>
+    <color name="glass_dark_base_elevated">#12141D</color>
+    <color name="glass_dark_surface">#A61C1E26</color>           <!-- rgba(28, 30, 38, 0.65) -->
+    <color name="glass_dark_surface_subtle">#66161820</color>    <!-- rgba(22, 24, 32, 0.40) -->
+    <color name="glass_dark_surface_elevated">#D9242733</color>  <!-- rgba(36, 39, 51, 0.85) -->
+    <color name="glass_dark_card">#801A1C24</color>
+    <color name="glass_dark_stroke">#24FFFFFF</color>            <!-- Specular inner border rgba(255, 255, 255, 0.14) -->
+    <color name="glass_dark_stroke_subtle">#0AFFFFFF</color>     <!-- Specular fade border rgba(255, 255, 255, 0.04) -->
+    <color name="glass_dark_text_primary">#E6FFFFFF</color>      <!-- 90% White text -->
+    <color name="glass_dark_text_secondary">#FFA0A5B5</color>    <!-- Muted cool gray -->
+    <color name="glass_dark_text_tertiary">#FF707585</color>
+    <color name="glass_dark_accent">#FF7C5CFC</color>            <!-- Lucent vibrant violet-indigo -->
+    <color name="glass_dark_accent_glow">#4D7C5CFC</color>       <!-- Lucent glow 30% -->
+    <color name="glass_dark_pill_bg">#33FFFFFF</color>           <!-- 20% white frosted pill -->
+    <color name="glass_dark_focus_ring">#FF7C5CFC</color>
+
+    <!-- Light Glass Mode Tokens -->
+    <color name="glass_light_base">#F4F6F9</color>
+    <color name="glass_light_base_elevated">#FFFFFF</color>
+    <color name="glass_light_surface">#B8FFFFFF</color>          <!-- rgba(255, 255, 255, 0.72) -->
+    <color name="glass_light_surface_subtle">#80F8FAFC</color>   <!-- rgba(248, 250, 252, 0.50) -->
+    <color name="glass_light_surface_elevated">#E6FFFFFF</color> <!-- rgba(255, 255, 255, 0.90) -->
+    <color name="glass_light_card">#CCFFFFFF</color>
+    <color name="glass_light_stroke">#D9FFFFFF</color>           <!-- Crisp highlight rgba(255, 255, 255, 0.85) -->
+    <color name="glass_light_stroke_outer">#14000000</color>     <!-- Subtle outer hairline rgba(0, 0, 0, 0.08) -->
+    <color name="glass_light_text_primary">#FF111318</color>     <!-- Deep charcoal -->
+    <color name="glass_light_text_secondary">#FF5A6070</color>   <!-- Slate gray -->
+    <color name="glass_light_text_tertiary">#FF8A90A0</color>
+    <color name="glass_light_accent">#FF6366F1</color>           <!-- Lucent electric indigo -->
+    <color name="glass_light_accent_glow">#406366F1</color>      <!-- Indigo glow 25% -->
+    <color name="glass_light_pill_bg">#20000000</color>          <!-- Frosted pill for light mode -->
+    <color name="glass_light_focus_ring">#FF6366F1</color>
+
+    <!-- Shared / Dynamic Specular & Badging Tokens -->
+    <color name="glass_badge_gold">#FFD60A</color>
+    <color name="glass_badge_imdb">#F5C518</color>
+    <color name="glass_badge_tomato">#FA320A</color>
+    <color name="glass_badge_popcorn">#FFC700</color>
+    <color name="glass_pill_blur_tint">#301E222B</color>
+    <color name="glass_hud_dark_bg">#CC0E1015</color>            <!-- Video Player HUD locked dark -->
+    <color name="glass_hud_pill_bg">#991A1D24</color>
+    <color name="glass_hud_stroke">#33FFFFFF</color>
+</resources>
+

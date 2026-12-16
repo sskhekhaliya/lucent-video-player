@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="120dp"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:layout_marginEnd="12dp"
+    android:clickable="true"
+    android:focusable="true">
+
+    <!-- 2:3 Poster Card with rounded corners and selection border -->
+    <FrameLayout
+        android:id="@+id/movie_card_container"
+        android:layout_width="120dp"
+        android:layout_height="180dp"
+        android:background="@drawable/lucent_episode_card_border_normal"
+        android:padding="2dp">
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/card_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="0dp"
+            app:cardBackgroundColor="#16181F"
+            android:foreground="?attr/selectableItemBackground">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <ImageView
+                    android:id="@+id/card_poster"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/filetype_new_video" />
+
+                <!-- Corner Cap for Unwatched videos -->
+                <ImageView
+                    android:id="@+id/card_unwatched_badge"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:layout_gravity="top|end"
+                    android:src="@drawable/ic_unwatched_corner_badge"
+                    android:visibility="gone" />
+
+                <!-- Collection Indicator Badge -->
+                <ImageView
+                    android:id="@+id/card_collection_badge"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="top|end"
+                    android:layout_margin="5dp"
+                    android:src="@drawable/ic_sidebar_collection"
+                    android:background="@drawable/glass_pill_badge_dark"
+                    android:padding="3dp"
+                    android:visibility="gone"
+                    app:tint="#FFFFFF"
+                    android:contentDescription="@null" />
+
+                <!-- Bottom Progress Bar for Watched / In-Progress Videos and Series -->
+                <ProgressBar
+                    android:id="@+id/card_progress_bar"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="4dp"
+                    android:layout_gravity="bottom"
+                    android:progressDrawable="@drawable/lucent_resume_progress_bar"
+                    android:visibility="gone" />
+            </FrameLayout>
+        </androidx.cardview.widget.CardView>
+    </FrameLayout>
+
+    <!-- Title -->
+    <TextView
+        android:id="@+id/card_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:textColor="#FFFFFFFF"
+        android:textSize="12sp"
+        android:fontFamily="sans-serif-medium"
+        android:singleLine="true"
+        android:ellipsize="end"
+        android:text="Movie Title" />
+
+    <!-- Subtitle / Year -->
+    <TextView
+        android:id="@+id/card_subtitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#8E929B"
+        android:textSize="11sp"
+        android:fontFamily="sans-serif"
+        android:singleLine="true"
+        android:ellipsize="end"
+        android:text="2024" />
+
+</LinearLayout>

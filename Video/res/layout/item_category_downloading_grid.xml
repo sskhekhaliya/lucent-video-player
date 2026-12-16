@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/card_downloading_grid"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="5dp"
+    android:clickable="true"
+    android:focusable="true">
+
+    <!-- 2:3 Poster Card Container -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/downloading_grid_card"
+        android:layout_width="match_parent"
+        android:layout_height="165dp"
+        app:cardCornerRadius="10dp"
+        app:cardElevation="3dp"
+        app:cardBackgroundColor="#16181F"
+        android:foreground="?attr/selectableItemBackground">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:id="@+id/downloading_grid_poster"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/filetype_new_video"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/downloading_grid_placeholder_icon"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_youtube_download"
+                app:tint="#8E929B"
+                android:visibility="gone" />
+
+            <!-- Dark overlay for readable center circle & stop icon -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="#4D000000" />
+
+            <!-- Center Circular Progress with Stop Square -->
+            <FrameLayout
+                android:id="@+id/container_grid_stop_circle"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_empty_state_circle"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ProgressBar
+                    android:id="@+id/downloading_grid_circle"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:indeterminate="false"
+                    android:max="100"
+                    android:progress="0"
+                    android:progressDrawable="@drawable/circle_progress_drawable" />
+
+                <ImageView
+                    android:id="@+id/downloading_grid_stop"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_download_stop_square"
+                    app:tint="#3EA6FF" />
+            </FrameLayout>
+
+            <!-- Bottom Progress Line -->
+            <ProgressBar
+                android:id="@+id/downloading_grid_bar"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="3dp"
+                android:layout_gravity="bottom"
+                android:indeterminate="false"
+                android:max="100"
+                android:progress="0"
+                android:progressTint="#3EA6FF" />
+        </FrameLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Title -->
+    <TextView
+        android:id="@+id/downloading_grid_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:ellipsize="end"
+        android:fontFamily="sans-serif-medium"
+        android:maxLines="1"
+        android:text="Video Title"
+        android:textColor="#FFFFFFFF"
+        android:textSize="13sp" />
+
+    <!-- Status / Speed Subtitle -->
+    <TextView
+        android:id="@+id/downloading_grid_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:ellipsize="end"
+        android:fontFamily="sans-serif"
+        android:maxLines="1"
+        android:text="Downloading... 0%"
+        android:textColor="#3EA6FF"
+        android:textSize="11sp" />
+</LinearLayout>

@@ -28,6 +28,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.TimeUnit;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
@@ -127,8 +128,13 @@ public class WebdavUtils {
         final String username = cred.getUsername();
         OkHttpSardine sardine = sardines.get(cred);
         if (sardine == null) {
-            // configure OkHttpClient to support 302 redirects
-            OkHttpClient.Builder builder = new OkHttpClient.Builder();
+            // configure OkHttpClient to support 302 redirects and resilient long-lived media streaming
+            OkHttpClient.Builder builder = new OkHttpClient.Builder()
+                    .connectTimeout(20, TimeUnit.SECONDS)
+                    .readTimeout(60, TimeUnit.SECONDS)
+                    .writeTimeout(30, TimeUnit.SECONDS)
+                    .pingInterval(20, TimeUnit.SECONDS)
+                    .retryOnConnectionFailure(true);
             if (log.isTraceEnabled()) {
                 HttpLoggingInterceptor logging = new HttpLoggingInterceptor(new HttpLoggingInterceptor.Logger() {
                     @Override

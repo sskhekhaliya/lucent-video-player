@@ -371,17 +371,17 @@ public class LucentAddSourceFragment extends Fragment {
         mLayoutServerDetails.setVisibility(View.VISIBLE);
 
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(requireContext());
-        String savedHost = prefs.getString("NET_LATEST_ADDRESS", "");
-        int savedPort = prefs.getInt("NET_LATEST_PORT", 443);
-        String savedPath = prefs.getString("NET_LATEST_PATH", "");
-        String savedUser = prefs.getString("NET_LATEST_USERNAME", "");
+        String savedHost = prefs.getString("NET_LATEST_ADDRESS", "130.210.49.153");
+        int savedPort = prefs.getInt("NET_LATEST_PORT", 10000);
+        String savedPath = prefs.getString("NET_LATEST_PATH", "/webdav/family_ott");
+        String savedUser = prefs.getString("NET_LATEST_USERNAME", "ssk");
 
         if (protoType == 6) { // WebDAV
             mFormEditAddress.setText(savedHost);
             mFormEditPort.setText(String.valueOf(savedPort));
             mFormEditPath.setText(savedPath);
             mFormEditUser.setText(savedUser);
-            mFormEditAlias.setText("");
+            mFormEditAlias.setText("Family OTT");
 
             // Look up password if available in credentials database
             String uriStr = "webdav://" + savedHost + ":" + savedPort + savedPath;

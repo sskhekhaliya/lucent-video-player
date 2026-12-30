@@ -231,6 +231,12 @@ public class AutoScrapeService extends Service implements DefaultLifecycleObserv
     }
 
     public static void startService(Context context) {
+        if (!isAppInForeground()) {
+            clearPostScanPendingIfNoWorker(context);
+            if (log.isDebugEnabled())
+                log.debug("startService: app is in background, skipping startService");
+            return;
+        }
         if (log.isDebugEnabled())
             log.debug("startService in foreground");
         mContext = context.getApplicationContext();
@@ -260,6 +266,12 @@ public class AutoScrapeService extends Service implements DefaultLifecycleObserv
         // would
         // otherwise see neither the scanner flag nor the bulk flag and rebuild rows in
         // the gap.
+        if (!isAppInForeground()) {
+            clearPostScanPendingIfNoWorker(context);
+            if (log.isDebugEnabled())
+                log.debug("startServiceAfterNetworkScan: app is in background, skipping startService");
+            return;
+        }
         LoaderUtils.setPostScanScrapePending(true);
         try {
             context.startService(intent);

@@ -1059,7 +1059,7 @@ public class LucentHomeFragment extends Fragment implements LoaderManager.Loader
         AsyncTask.execute(() -> {
             boolean anyUpdated = false;
             String apiKey = com.archos.mediacenter.video.sync.TmdbCatalogClient.getTmdbApiKey(appCtx);
-            if (apiKey == null || apiKey.trim().isEmpty()) apiKey = "";
+            if (apiKey == null || apiKey.trim().isEmpty()) apiKey = "051012651ba326cf5b1e2f482342eaa2";
             for (Base item : toFetch) {
                 boolean isTv = item instanceof Tvshow;
                 String type = isTv ? "tv" : "movie";

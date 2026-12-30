@@ -5410,7 +5410,7 @@ public class VideoInfoActivityFragment extends Fragment implements LoaderManager
                     // append_to_response=images,credits,external_ids,release_dates/content_ratings
                     String appendItem = isMovie ? "release_dates" : "content_ratings";
                     String urlStr = "https://api.themoviedb.org/3/" + type + "/" + onlineId
-                            + "?api_key=&append_to_response=images,credits,external_ids,"
+                            + "?api_key=051012651ba326cf5b1e2f482342eaa2&append_to_response=images,credits,external_ids,"
                             + appendItem + "&include_image_language=null,en";
                     JSONObject rootJson = TmdbCatalogClient.fetchJson(urlStr);
                     if (rootJson != null) {
@@ -8204,7 +8204,7 @@ public class VideoInfoActivityFragment extends Fragment implements LoaderManager
             long totalMs = 0;
             try {
                 String urlStr = "https://api.themoviedb.org/3/tv/" + showOnlineId
-                        + "?api_key=";
+                        + "?api_key=051012651ba326cf5b1e2f482342eaa2";
                 JSONObject root = TmdbCatalogClient.fetchJson(urlStr);
                 if (root != null) {
                     int numEpisodes = root.optInt("number_of_episodes", 0);
@@ -8569,7 +8569,7 @@ public class VideoInfoActivityFragment extends Fragment implements LoaderManager
                     }
                 }
 
-                if (mSeasonNumbers.size() <= 1 && targetOnlineId > 0
+                if (targetOnlineId > 0
                         && !mFetchedShowsOnDemand.contains(targetOnlineId)) {
                     mFetchedShowsOnDemand.add(targetOnlineId);
                     Context ctx = getContext();
@@ -8911,7 +8911,7 @@ public class VideoInfoActivityFragment extends Fragment implements LoaderManager
                 // 4) If still not available, any backdrop / local poster / member movie poster
                 try {
                     String urlStr = "https://api.themoviedb.org/3/collection/" + collectionId
-                            + "?api_key=&append_to_response=images&include_image_language=null,en";
+                            + "?api_key=051012651ba326cf5b1e2f482342eaa2&append_to_response=images&include_image_language=null,en";
                     JSONObject root = TmdbCatalogClient.fetchJson(urlStr);
                     if (root != null) {
                         if (result.description == null || result.description.isEmpty()) {

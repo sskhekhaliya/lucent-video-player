@@ -269,6 +269,7 @@ public class PlayerService extends Service implements Player.Listener, IndexHelp
     private Uri mStreamingUri;
     private boolean mDatabaseInfoHasBeenRetrieved;
     private boolean mPlayOnResume;
+    private boolean mPendingStartAfterSeek = false;
     private long mVideoId;
     public PlayerState  mPlayerState = PlayerState.INIT;
     private MediaSession mSession;
@@ -1725,11 +1726,16 @@ public class PlayerService extends Service implements Player.Listener, IndexHelp
             // no audio_speed if in passthrough
             if (log.isDebugEnabled()) log.debug("postPreparedAndVideoDb: setAudioSpeed force {}", mAudioSpeed);
             setAudioSpeed(mAudioSpeed, true);
-            if(mPlayOnResume) {
-                mPlayerFrontend.onFirstPlay();
-                if (log.isDebugEnabled()) log.debug("postPreparedAndVideoDb: player start PlayerController.STATE_NORMAL");
-                Player.sPlayer.start(PlayerController.STATE_NORMAL);
-                // onPlay/onPause records the result, including refused audio focus.
+            if (mPlayOnResume) {
+                if (startPosition > 0) {
+                    // Wait for the initial seek to flush & align A/V decoders before starting playback
+                    mPendingStartAfterSeek = true;
+                } else {
+                    mPendingStartAfterSeek = false;
+                    mPlayerFrontend.onFirstPlay();
+                    if (log.isDebugEnabled()) log.debug("postPreparedAndVideoDb: player start PlayerController.STATE_NORMAL");
+                    Player.sPlayer.start(PlayerController.STATE_NORMAL);
+                }
             }
             if(mAudioSubtitleNeedUpdate){ // when we have info about subs or audio track BEFORE mVideoInfo is set
                 if (log.isDebugEnabled()) log.debug("postPreparedAndVideoDb: audiotrack onAudioMetadataUpdated {}", mNewAudioTrack);
@@ -2217,6 +2223,17 @@ public class PlayerService extends Service implements Player.Listener, IndexHelp
 
     @Override
     public void onAllSeekComplete() {
+        if (mPendingStartAfterSeek) {
+            mPendingStartAfterSeek = false;
+            setAudioDelay(mAudioDelay, true);
+            setAudioSpeed(mAudioSpeed, true);
+            if (mPlayerFrontend != null) {
+                mPlayerFrontend.onFirstPlay();
+            }
+            if (Player.sPlayer != null && mPlayOnResume) {
+                Player.sPlayer.start(PlayerController.STATE_NORMAL);
+            }
+        }
         if(mPlayerFrontend!=null) {
             mPlayerFrontend.onAllSeekComplete();
         }
@@ -2677,7 +2694,7 @@ public class PlayerService extends Service implements Player.Listener, IndexHelp
         }
 
         int noneTrack = mPlayer.getVideoMetadata().getSubtitleTrackNb();
-        log.error("onSubtitleTrackSelectionCompleted: failed to apply track {}, falling back to none", track);
+        log.warn("onSubtitleTrackSelectionCompleted: failed to apply track {}, falling back to none", track);
         mVideoInfo.subtitleTrack = noneTrack;
         mVideoInfo.subtitleLanguage = null;
         mNewSubtitleTrack = noneTrack;

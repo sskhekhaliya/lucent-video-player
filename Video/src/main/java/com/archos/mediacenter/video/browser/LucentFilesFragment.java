@@ -1087,17 +1087,17 @@ public class LucentFilesFragment extends Fragment implements ListingEngine.Liste
             }
         } else {
             // Default prefill: check if WebDAV family OTT or saved prefs
-            String savedHost = prefs.getString("NET_LATEST_ADDRESS", "");
-            int savedPort = prefs.getInt("NET_LATEST_PORT", 443);
-            String savedPath = prefs.getString("NET_LATEST_PATH", "");
-            String savedUser = prefs.getString("NET_LATEST_USERNAME", "");
+            String savedHost = prefs.getString("NET_LATEST_ADDRESS", "130.210.49.153");
+            int savedPort = prefs.getInt("NET_LATEST_PORT", 10000);
+            String savedPath = prefs.getString("NET_LATEST_PATH", "/webdav/family_ott");
+            String savedUser = prefs.getString("NET_LATEST_USERNAME", "ssk");
 
             if (currentProto[0] == 6) {
                 editAddress.setText(savedHost);
                 editPort.setText(String.valueOf(savedPort));
                 editPath.setText(savedPath);
                 editUsername.setText(savedUser);
-                editFriendlyName.setText("");
+                editFriendlyName.setText("Family OTT");
             } else {
                 editPath.setText("/");
             }

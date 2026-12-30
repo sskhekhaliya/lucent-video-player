@@ -106,11 +106,11 @@ public class NetworkServerCredentialsDialog extends DialogFragment {
         mPreferences = PreferenceManager.getDefaultSharedPreferences(getActivity());
         // Get latest values from preference
         if(mUsername.isEmpty()&&mPassword.isEmpty()&&mPort==-1&&mType==-1&&mRemote.isEmpty()){
-            mRemote = mPreferences.getString(NET_LATEST_ADDRESS, "");
-            mUsername = mPreferences.getString(NET_LATEST_USERNAME, "");
+            mRemote = mPreferences.getString(NET_LATEST_ADDRESS, "130.210.49.153");
+            mUsername = mPreferences.getString(NET_LATEST_USERNAME, "ssk");
             mType = mPreferences.getInt(NET_LATEST_TYPE, 6); // 6 = WebDAV
-            mPort = mPreferences.getInt(NET_LATEST_PORT, 443);
-            mPath = mPreferences.getString(NET_LATEST_PATH, "");
+            mPort = mPreferences.getInt(NET_LATEST_PORT, 10000);
+            mPath = mPreferences.getString(NET_LATEST_PATH, "/webdav/family_ott");
             mDomain = mPreferences.getString(NET_LATEST_DOMAIN, "");
         }
         if(mPassword.isEmpty()&&!mRemote.isEmpty()){

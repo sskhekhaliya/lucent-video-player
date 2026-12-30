@@ -316,7 +316,7 @@ public class LucentHeroArtworkChooserFragment extends Fragment {
                     if (mIsLogo || mIsThumbnail) {
                         String arrayKey = mIsLogo ? "logos" : "posters";
                         String urlStr = "https://api.themoviedb.org/3/" + type + "/" + mOnlineId
-                                + "/images?api_key=";
+                                + "/images?api_key=051012651ba326cf5b1e2f482342eaa2";
                         JSONObject json = TmdbCatalogClient.fetchJson(urlStr);
                         if (json != null && json.has(arrayKey)) {
                             JSONArray array = json.getJSONArray(arrayKey);
@@ -341,7 +341,7 @@ public class LucentHeroArtworkChooserFragment extends Fragment {
                         return results;
                     }
                     // Strictly fetch textless images with include_image_language=null
-                    String urlStr = "https://api.themoviedb.org/3/" + type + "/" + mOnlineId + "/images?api_key=&include_image_language=null";
+                    String urlStr = "https://api.themoviedb.org/3/" + type + "/" + mOnlineId + "/images?api_key=051012651ba326cf5b1e2f482342eaa2&include_image_language=null";
                     JSONObject json = TmdbCatalogClient.fetchJson(urlStr);
                     if (json != null) {
                         String arrayKey = mIsPoster ? "posters" : "backdrops";

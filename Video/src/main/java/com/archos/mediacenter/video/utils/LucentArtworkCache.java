@@ -442,7 +442,7 @@ public class LucentArtworkCache {
             String logoUrl = null;
             try {
                 String urlStr = "https://api.themoviedb.org/3/" + resolvedType + "/" + onlineId
-                        + "/images?api_key=&include_image_language=en,null";
+                        + "/images?api_key=051012651ba326cf5b1e2f482342eaa2&include_image_language=en,null";
                 JSONObject json = com.archos.mediacenter.video.sync.TmdbCatalogClient.fetchJson(urlStr);
                 if (json != null && json.has("logos")) {
                     JSONArray logos = json.getJSONArray("logos");
@@ -1029,7 +1029,7 @@ public class LucentArtworkCache {
             List<String[]> list = null;
             try {
                 String urlStr = "https://api.themoviedb.org/3/tv/" + showOnlineId + "/season/" + season
-                        + "/episode/" + episode + "/credits?api_key=";
+                        + "/episode/" + episode + "/credits?api_key=051012651ba326cf5b1e2f482342eaa2";
                 JSONObject rootJson = com.archos.mediacenter.video.sync.TmdbCatalogClient.fetchJson(urlStr);
                 if (rootJson != null) {
                     list = new ArrayList<>();

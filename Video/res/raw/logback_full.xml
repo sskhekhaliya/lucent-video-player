@@ -20,11 +20,10 @@
     <appender name="LOG_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
         <file>${LOG_DIR}/nova.log</file>
         <encoder>
-            <!--<pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>-->
-            <pattern>%msg%n</pattern>
+            <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
         </encoder>
-        <filter class="ch.qos.logback.classic.filter.LevelFilter">
-            <!-- exclude trace from logcat-->
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <!-- exclude trace from file log, keep DEBUG/INFO/WARN/ERROR -->
             <level>DEBUG</level>
         </filter>
         <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
@@ -45,11 +44,11 @@
     <logger name="com.archos.mediacenter.video.browser.TorrentObserverService" level="INFO"/>
 
     <!-- Debug player -->
-    <logger name="com.archos.mediacenter.video.player.Player" level="INFO"/>
-    <logger name="com.archos.mediacenter.video.player.SurfaceController" level="INFO"/>
+    <logger name="com.archos.mediacenter.video.player.Player" level="DEBUG"/>
+    <logger name="com.archos.mediacenter.video.player.SurfaceController" level="DEBUG"/>
     <logger name="com.archos.mediacenter.video.player.PlayerActivity" level="INFO"/>
-    <logger name="com.archos.mediacenter.video.player.PlayerController" level="INFO"/>
-    <logger name="com.archos.mediacenter.video.player.PlayerService" level="INFO"/>
+    <logger name="com.archos.mediacenter.video.player.PlayerController" level="DEBUG"/>
+    <logger name="com.archos.mediacenter.video.player.PlayerService" level="DEBUG"/>
     <logger name="com.archos.mediacenter.video.player.ExternalPlayerService" level="INFO"/>
     <logger name="com.archos.mediacenter.video.utils.ExternalPlayerResultListener" level="INFO"/>
 
@@ -112,7 +111,7 @@
     <logger name="com.archos.medialib.AndroidMediaMetadataRetriever" level="INFO"/>
 
     <logger name="com.archos.medialib.SmbProxy" level="INFO"/>
-    <logger name="com.archos.filecorelibrary.StreamOverHttp" level="INFO"/>
+    <logger name="com.archos.filecorelibrary.StreamOverHttp" level="DEBUG"/>
 
     <!-- Debug jcifs -->
     <logger name="jcifs" level="INFO"/>
@@ -209,6 +208,7 @@
 
     <root level="INFO">
         <appender-ref ref="logcat"/>
+        <appender-ref ref="LOG_FILE"/>
     </root>
 
 </configuration>

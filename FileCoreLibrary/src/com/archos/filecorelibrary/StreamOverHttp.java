@@ -66,7 +66,7 @@ public class StreamOverHttp {
 	private static final int BUFFER_SIZE = 32 * 1024;
 	static final int DEFAULT_UPSTREAM_BUFFER_SIZE = 256 * 1024;
 	private static final int JCIFS_DEFAULT_UPSTREAM_BUFFER_SIZE = 256 * 1024;
-	private static final int PLAYBACK_UPSTREAM_BUFFER_SIZE = 1024 * 1024;
+	private static final int PLAYBACK_UPSTREAM_BUFFER_SIZE = 256 * 1024;
 	private static final int SEEK_CACHE_BLOCK_SIZE = 512 * 1024;
 	private static final int SEEK_CACHE_MAX_BLOCKS = 16; // 8 MiB recent-bytes cache for fast backward seeks
 	private static final int PREWARM_HEAD_BLOCKS = 4; // 2 MiB head buffer per pre-warmed video
@@ -360,6 +360,7 @@ public class StreamOverHttp {
 		private int upstreamBufferSize = DEFAULT_UPSTREAM_BUFFER_SIZE;
 		private int cleanupTasks = 1; // guarded by mSessionLock; includes the worker
 		private boolean cooperativeCancellation; // guarded by this session's monitor
+		private FileEditor editor;
 
 		HttpSession(Socket socket, String fileMimeType) {
 			this.socket = socket;
@@ -645,6 +646,7 @@ public class StreamOverHttp {
 			Uri target = metaFile2 != null ? metaFile2.getUri() : mUri;
 			prepareUpstream(target);
 			FileEditor editor = getFileEditor(target);
+			this.editor = editor;
 			if (mDiagnostics != null) mDiagnostics.backends.add(editor.getClass().getSimpleName());
 			upstreamBufferSize = upstreamBufferSize(editor, supersedableMediaRequest);
 			if (metaFile2 != null && metaFile2.length() > 0) length = metaFile2.length();
@@ -678,7 +680,8 @@ public class StreamOverHttp {
 			try {
 				if (isCancelled()) throw new IOException("Request cancelled");
 				if (supersedableMediaRequest && mReadMode == ReadMode.PLAYBACK && length > 0
-						&& getCachedBlock(requestedStart / SEEK_CACHE_BLOCK_SIZE) != null) {
+						&& requestedStart == 0
+						&& getCachedBlock(0) != null) {
 					publishInput(new CachedPrefixInputStream(requestedStart, editor, readOptions()));
 				} else {
 					publishInput(editor.getInputStream(requestedStart, readOptions()));
@@ -898,16 +901,51 @@ public class StreamOverHttp {
 		}
 	}
 
+	private static boolean isTransientUpstreamReadError(IOException e) {
+		if (e instanceof java.net.SocketTimeoutException || e instanceof EOFException) {
+			return true;
+		}
+		String msg = e.getMessage();
+		String cls = e.getClass().getSimpleName();
+		if (cls.contains("ConnectionReset") || cls.contains("StreamReset")) return true;
+		return msg != null && (msg.contains("Connection reset") || msg.contains("reset by peer")
+				|| msg.contains("stream was reset") || msg.contains("timeout")
+				|| msg.contains("unexpected end of stream"));
+	}
+
 	private void copyStream(InputStream in, OutputStream out, byte[] buffer, long remaining, HttpSession session) throws IOException {
 		boolean recordCache = session != null && session.supersedableMediaRequest && mReadMode == ReadMode.PLAYBACK;
 		long streamPos = recordCache ? session.requestedStart : -1;
+		long currentOffset = (session != null && session.requestedStart >= 0) ? session.requestedStart : 0;
+		int upstreamRetries = 0;
 		byte[] cacheBlock = null;
 		int cacheBlockPos = 0;
 		long cacheBlockIdx = -1;
 
 		while (remaining != 0) {
 			if (session != null && session.isCancelled()) return;
-			int count = in.read(buffer, 0, remaining < 0 ? buffer.length : (int)Math.min(remaining, buffer.length));
+			int count;
+			try {
+				count = in.read(buffer, 0, remaining < 0 ? buffer.length : (int)Math.min(remaining, buffer.length));
+			} catch (IOException readEx) {
+				if (session != null && !session.isCancelled() && session.canSeek && session.editor != null
+						&& upstreamRetries < 2 && isTransientUpstreamReadError(readEx)) {
+					upstreamRetries++;
+					log.warn("copyStream: upstream read failed at offset {} (retry {}/2): {}", currentOffset, upstreamRetries, readEx.toString());
+					try {
+						in.close();
+					} catch (Throwable ignored) {}
+					try {
+						InputStream fresh = session.editor.getInputStream(currentOffset, session.readOptions());
+						session.publishInput(fresh);
+						in = bufferResponseInput(fresh, remaining, session.upstreamBufferSize);
+						continue;
+					} catch (Exception reopenEx) {
+						throw (reopenEx instanceof IOException) ? (IOException) reopenEx : new IOException("Failed to reopen stream", reopenEx);
+					}
+				}
+				throw readEx;
+			}
 			if (count < 0) {
 				if (remaining > 0) throw new EOFException("Upstream ended before Content-Length");
 				return;
@@ -916,6 +954,7 @@ public class StreamOverHttp {
 			if (session != null && session.isCancelled()) return;
 			out.write(buffer, 0, count);
 			out.flush();
+			currentOffset += count;
 			if (recordCache) {
 				int idx = 0;
 				while (idx < count) {

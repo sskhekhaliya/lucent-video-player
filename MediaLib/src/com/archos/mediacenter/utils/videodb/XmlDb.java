@@ -555,10 +555,33 @@ public class XmlDb implements Callback {
      * @param entry
      * @return
      */
+    private static final java.util.Set<String> sReadOnlyParents = java.util.Collections.newSetFromMap(new java.util.concurrent.ConcurrentHashMap<>());
+
+    private static boolean isReadOnlyError(Throwable t) {
+        while (t != null) {
+            String msg = t.getMessage();
+            if (msg != null && (msg.contains("(403") || msg.contains(" 403") || msg.contains("403 ")
+                    || msg.contains("(405") || msg.contains(" 405") || msg.contains("405 ")
+                    || msg.contains("Forbidden") || msg.contains("Method Not Allowed"))) {
+                return true;
+            }
+            t = t.getCause();
+        }
+        return false;
+    }
+
     private static boolean writeXml(VideoDbInfo entry, Uri previousXmlUri) {
         //first, merge remote cache with cache in memory
         if(entry==null)
             return false;
+
+        Uri xmlUri = getXmlPath(entry);
+        Uri parentUri = xmlUri != null ? FileUtils.getParentUrl(xmlUri) : null;
+        String parentKey = parentUri != null ? parentUri.toString() : null;
+        if (parentKey != null && sReadOnlyParents.contains(parentKey)) {
+            if (log.isDebugEnabled()) log.debug("writeXml: skipping known read-only share {}", parentKey);
+            return false;
+        }
 
         deletePreviousResumeDatabase(previousXmlUri, entry);
         final StringWriter writer = new StringWriter(5000);
@@ -573,7 +596,6 @@ public class XmlDb implements Callback {
 
         try {
             //TODO first, we look for an old db, then we delete it
-            Uri xmlUri = getXmlPath(entry);
             if(xmlUri==null)
                 return false;
             FileEditor fileEditor = FileEditorFactoryWithUpnp.getFileEditorForUrl(xmlUri, null);
@@ -584,7 +606,12 @@ public class XmlDb implements Callback {
             }
             os = fileEditor.getOutputStream();
         } catch (Exception e1) {
-            log.error("writeXml: Error: {}", e1);
+            if (parentKey != null && isReadOnlyError(e1)) {
+                sReadOnlyParents.add(parentKey);
+                if (log.isDebugEnabled()) log.debug("writeXml: share is read-only ({}), suppressing future writes: {}", e1.getMessage(), parentKey);
+            } else {
+                log.error("writeXml: Error: {}", e1);
+            }
             try {
                 if (os != null) os.close();
             } catch (IOException ioe) {
@@ -596,14 +623,24 @@ public class XmlDb implements Callback {
             try {
                 os.write(xmlContent.getBytes());
             } catch (IOException e) {
-                log.error("writeXml: Error writing {}", e);
+                if (parentKey != null && isReadOnlyError(e)) {
+                    sReadOnlyParents.add(parentKey);
+                    if (log.isDebugEnabled()) log.debug("writeXml: share is read-only ({}), suppressing future writes: {}", e.getMessage(), parentKey);
+                } else {
+                    log.error("writeXml: Error writing {}", e);
+                }
                 return false;
             } finally {
                 if(os!=null)
                     try {
                         os.close();
                     } catch (IOException e) {
-                        log.error("writeXml: Error closing {}", e);
+                        if (parentKey != null && isReadOnlyError(e)) {
+                            sReadOnlyParents.add(parentKey);
+                            if (log.isDebugEnabled()) log.debug("writeXml: share is read-only on close ({}), suppressing future writes: {}", e.getMessage(), parentKey);
+                        } else {
+                            log.error("writeXml: Error closing {}", e);
+                        }
                     }
             }
         }

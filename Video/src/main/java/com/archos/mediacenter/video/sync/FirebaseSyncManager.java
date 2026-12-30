@@ -98,8 +98,8 @@ public class FirebaseSyncManager {
         mMainHandler.postDelayed(mDebouncedNotifyChangeRunnable, 500);
     }
 
-    public static final String SERVICE_ACCOUNT_EMAIL = "service@example.com";
-    private static final String SERVICE_ACCOUNT_PASS = "CHANGE_ME";
+    public static final String SERVICE_ACCOUNT_EMAIL = "lucent_service@lucent.ott";
+    private static final String SERVICE_ACCOUNT_PASS = "LucentPassword123!";
 
     private final Map<String, ListenerRegistration> mServerListeners = new ConcurrentHashMap<>();
     private final Map<String, ListenerRegistration> mServerDocListeners = new ConcurrentHashMap<>();
@@ -771,76 +771,42 @@ public class FirebaseSyncManager {
                         syncOrRestoreCredentialsForServer(serverId, cleanBase, srvSnap);
                     }
 
-                    // Query candidates: use delta watermark when available to avoid re-reading 300+
-                    // unchanged docs
+                    // Query candidates: use delta watermark when available to avoid re-reading
+                    // unchanged docs, plus a one-time paginated catchup_v2 pass per server.
                     List<DocumentSnapshot> fileSnaps = new ArrayList<>();
                     long cutoff = getSyncWatermark(serverId, 0L);
-                    if (cutoff > 0L) {
+                    SharedPreferences wmPrefs = mContext.getSharedPreferences("lucent_sync_watermarks",
+                            Context.MODE_PRIVATE);
+                    boolean needsCatchup = !wmPrefs.getBoolean("catchup_v2_" + serverId, false);
+
+                    if (cutoff > 0L && !needsCatchup) {
                         try {
-                            QuerySnapshot deltaSnaps = Tasks.await(
-                                    mFirestore.collection("servers").document(serverId).collection("files")
-                                            .whereGreaterThan("updatedAt", cutoff)
-                                            .orderBy("updatedAt", Query.Direction.DESCENDING)
-                                            .limit(100).get(),
-                                    10, TimeUnit.SECONDS);
-                            if (deltaSnaps != null && !deltaSnaps.isEmpty()) {
-                                fileSnaps.addAll(deltaSnaps.getDocuments());
-                                updateSyncWatermarkFromDocs(serverId, deltaSnaps.getDocuments());
+                            DocumentSnapshot lastDeltaDoc = null;
+                            while (true) {
+                                Query deltaQ = mFirestore.collection("servers").document(serverId).collection("files")
+                                        .whereGreaterThan("updatedAt", cutoff)
+                                        .orderBy("updatedAt", Query.Direction.ASCENDING)
+                                        .limit(200);
+                                if (lastDeltaDoc != null) {
+                                    deltaQ = deltaQ.startAfter(lastDeltaDoc);
+                                }
+                                QuerySnapshot deltaSnaps = Tasks.await(deltaQ.get(), 10, TimeUnit.SECONDS);
+                                if (deltaSnaps == null || deltaSnaps.isEmpty()) {
+                                    break;
+                                }
+                                List<DocumentSnapshot> pageDocs = deltaSnaps.getDocuments();
+                                fileSnaps.addAll(pageDocs);
+                                updateSyncWatermarkFromDocs(serverId, pageDocs);
+                                if (pageDocs.size() < 200) {
+                                    break;
+                                }
+                                lastDeltaDoc = pageDocs.get(pageDocs.size() - 1);
                             }
-                        } catch (Throwable ignored) {
+                        } catch (Throwable t) {
+                            Log.e(TAG, "performBackgroundSyncBlocking: delta query failed for server " + serverId, t);
                         }
                     } else {
-                        try {
-                            QuerySnapshot showSnaps = Tasks.await(
-                                    mFirestore.collection("servers").document(serverId).collection("files")
-                                            .whereEqualTo("type", "show")
-                                            .limit(50).get(),
-                                    10, TimeUnit.SECONDS);
-                            if (showSnaps != null && !showSnaps.isEmpty()) {
-                                fileSnaps.addAll(showSnaps.getDocuments());
-                            }
-                        } catch (Throwable ignored) {
-                        }
-
-                        try {
-                            QuerySnapshot movieSnaps = Tasks.await(
-                                    mFirestore.collection("servers").document(serverId).collection("files")
-                                            .whereEqualTo("type", "movie")
-                                            .orderBy("createdAt", Query.Direction.DESCENDING)
-                                            .limit(50).get(),
-                                    10, TimeUnit.SECONDS);
-                            if (movieSnaps != null && !movieSnaps.isEmpty()) {
-                                fileSnaps.addAll(movieSnaps.getDocuments());
-                            }
-                        } catch (Throwable ignored) {
-                        }
-
-                        try {
-                            QuerySnapshot epSnaps = Tasks.await(
-                                    mFirestore.collection("servers").document(serverId).collection("files")
-                                            .whereEqualTo("type", "episode")
-                                            .orderBy("createdAt", Query.Direction.DESCENDING)
-                                            .limit(200).get(),
-                                    10, TimeUnit.SECONDS);
-                            if (epSnaps != null && !epSnaps.isEmpty()) {
-                                Set<Long> seenShowIds = new HashSet<>();
-                                for (DocumentSnapshot ed : epSnaps.getDocuments()) {
-                                    Long sId = ed.getLong("showOnlineId");
-                                    if (sId != null && sId > 0) {
-                                        if (!seenShowIds.contains(sId)) {
-                                            seenShowIds.add(sId);
-                                            fileSnaps.add(ed);
-                                        }
-                                    } else {
-                                        fileSnaps.add(ed);
-                                    }
-                                }
-                            }
-                        } catch (Throwable ignored) {
-                        }
-                        if (!fileSnaps.isEmpty()) {
-                            updateSyncWatermarkFromDocs(serverId, fileSnaps);
-                        }
+                        fileSnaps.addAll(fetchCatchupCandidateDocs(serverId, wmPrefs));
                     }
 
                     if (!fileSnaps.isEmpty()) {
@@ -992,6 +958,7 @@ public class FirebaseSyncManager {
 
     private final Set<String> mFullyFetchedSeasons = java.util.Collections.synchronizedSet(new HashSet<>());
     private final Set<Long> mPrefetchedShows = java.util.Collections.synchronizedSet(new HashSet<>());
+    private final Set<Long> mDiscoveredShowSeasons = java.util.Collections.synchronizedSet(new HashSet<>());
 
     public int getCachedWatchedCountForShow(long showOnlineId) {
         if (showOnlineId <= 0)
@@ -1097,15 +1064,41 @@ public class FirebaseSyncManager {
      * Ensures the show document and its season stubs are synced into SQLite from
      * Firestore.
      */
+    /**
+     * Ensures the show document (or all seasons if show_<id> is missing) is synced
+     * into local SQLite. Guarded by an in-memory session set and a 24h
+     * SharedPreferences
+     * TTL so repeated opens do not spike Firestore reads.
+     */
     public void ensureShowDocSynced(final long showOnlineId, @Nullable final Runnable onComplete) {
         if (showOnlineId <= 0) {
             if (onComplete != null)
                 new Handler(Looper.getMainLooper()).post(onComplete);
             return;
         }
+        if (!mDiscoveredShowSeasons.add(showOnlineId)) {
+            if (onComplete != null)
+                new Handler(Looper.getMainLooper()).post(onComplete);
+            return;
+        }
         mExecutor.execute(() -> {
             try {
+                SharedPreferences prefs = null;
+                try {
+                    prefs = mContext.getSharedPreferences("lucent_fetched_seasons", Context.MODE_PRIVATE);
+                    long lastDiscovered = prefs.getLong("show_discovered_" + showOnlineId, 0L);
+                    if (lastDiscovered > 0 && (System.currentTimeMillis() - lastDiscovered) < 24L * 60L * 60L * 1000L
+                            && hasEpisodesInSqlite(showOnlineId, -1)) {
+                        Log.d(TAG, "ensureShowDocSynced: show " + showOnlineId
+                                + " already discovered within 24h. Skipping Firestore.");
+                        return;
+                    }
+                } catch (Throwable t) {
+                    Log.w(TAG, "ensureShowDocSynced: prefs check failed for show " + showOnlineId, t);
+                }
+
                 Map<String, String> servers = getAllServerBases();
+                boolean discoveredAny = false;
                 for (Map.Entry<String, String> entry : servers.entrySet()) {
                     String serverId = entry.getKey();
                     String cleanBase = entry.getValue();
@@ -1117,11 +1110,74 @@ public class FirebaseSyncManager {
                         if (processDocumentSnapshots(java.util.Collections.singletonList(snap), cleanBase)) {
                             scheduleContentResolverNotify();
                         }
+                        discoveredAny = true;
                         break;
                     }
+
+                    // Fallback: show_<id> document is missing in Firestore (e.g. Mahabharat 60550).
+                    // Run a single bounded query for episodes of this show so missing seasons are
+                    // discovered.
+                    Log.w(TAG, "ensureShowDocSynced: show_" + showOnlineId
+                            + " missing in Firestore for server " + serverId + "; running bounded episode discovery");
+                    QuerySnapshot epSnaps = null;
+                    try {
+                        epSnaps = Tasks.await(
+                                mFirestore.collection("servers").document(serverId)
+                                        .collection("files")
+                                        .whereEqualTo("showOnlineId", showOnlineId)
+                                        .limit(250)
+                                        .get(),
+                                12, TimeUnit.SECONDS);
+                        if (epSnaps == null || epSnaps.isEmpty()) {
+                            epSnaps = Tasks.await(
+                                    mFirestore.collection("servers").document(serverId)
+                                            .collection("files")
+                                            .whereEqualTo("showOnlineId", String.valueOf(showOnlineId))
+                                            .limit(250)
+                                            .get(),
+                                    10, TimeUnit.SECONDS);
+                        }
+                    } catch (Throwable qt) {
+                        Log.e(TAG, "ensureShowDocSynced: episode discovery query failed for show "
+                                + showOnlineId + " on server " + serverId, qt);
+                    }
+
+                    if (epSnaps != null && !epSnaps.isEmpty()) {
+                        List<DocumentSnapshot> epDocs = epSnaps.getDocuments();
+                        Log.i(TAG, "ensureShowDocSynced: discovered " + epDocs.size()
+                                + " doc(s) for show " + showOnlineId + " on server " + serverId);
+                        if (processDocumentSnapshots(epDocs, cleanBase)) {
+                            scheduleContentResolverNotify();
+                        }
+                        if (epDocs.size() < 250) {
+                            Set<Integer> seasonsFound = new HashSet<>();
+                            for (DocumentSnapshot d : epDocs) {
+                                Object sObj = d.get("episodeSeason");
+                                if (sObj instanceof Number) {
+                                    seasonsFound.add(((Number) sObj).intValue());
+                                } else if (sObj instanceof String) {
+                                    try {
+                                        seasonsFound.add(Integer.parseInt((String) sObj));
+                                    } catch (NumberFormatException ignored) {
+                                    }
+                                }
+                            }
+                            for (int s : seasonsFound) {
+                                markSeasonFullyFetched(showOnlineId, s);
+                            }
+                        }
+                        discoveredAny = true;
+                        break;
+                    } else {
+                        Log.w(TAG, "ensureShowDocSynced: no episode docs found in Firestore for show "
+                                + showOnlineId + " on server " + serverId);
+                    }
+                }
+                if (discoveredAny && prefs != null) {
+                    prefs.edit().putLong("show_discovered_" + showOnlineId, System.currentTimeMillis()).apply();
                 }
             } catch (Throwable t) {
-                Log.w(TAG, "ensureShowDocSynced failed for show " + showOnlineId + ": " + t.getMessage());
+                Log.e(TAG, "ensureShowDocSynced failed for show " + showOnlineId + ": " + t.getMessage(), t);
             } finally {
                 if (onComplete != null) {
                     new Handler(Looper.getMainLooper()).post(onComplete);
@@ -1256,7 +1312,9 @@ public class FirebaseSyncManager {
                                         }
                                     }
                                 }
-                            } catch (Throwable ignored) {
+                            } catch (Throwable qt) {
+                                Log.e(TAG, "fetchEpisodesForShowSeasonPaged: string fallback query failed for show "
+                                        + showOnlineId + " s" + seasonNumber, qt);
                             }
                         }
 
@@ -1765,6 +1823,26 @@ public class FirebaseSyncManager {
      * shows
      * in the cloud library without downloading full documents.
      */
+    private int getLocalSqliteSeriesCount() {
+        if (mContext == null) {
+            return 0;
+        }
+        try (Cursor c = mContext.getContentResolver().query(
+                VideoStore.Video.Media.EXTERNAL_CONTENT_URI,
+                new String[] { "COUNT(DISTINCT " + VideoStore.Video.VideoColumns.SCRAPER_S_ONLINE_ID + ")" },
+                VideoStore.Video.VideoColumns.SCRAPER_SHOW_ID + " IS NOT NULL AND "
+                        + VideoStore.Video.VideoColumns.ARCHOS_HIDE_FILE + " = 0",
+                null,
+                null)) {
+            if (c != null && c.moveToFirst()) {
+                return c.getInt(0);
+            }
+        } catch (Throwable t) {
+            Log.w(TAG, "getLocalSqliteSeriesCount failed: " + t.getMessage());
+        }
+        return 0;
+    }
+
     public void fetchLibraryStats(@Nullable final LibraryStatsCallback callback) {
         final int cachedMovies = getCachedMovieCount();
         final int cachedShows = getCachedSeriesCount();
@@ -1811,6 +1889,13 @@ public class FirebaseSyncManager {
                     } catch (Throwable t) {
                         Log.w(TAG, "Error fetching aggregate count for server " + serverId + ": " + t.getMessage());
                     }
+                }
+
+                // Include local SQLite distinct show count so episode-only shows without a
+                // show_<id> document in Firestore (e.g. Mahabharat) are not undercounted.
+                int sqliteShows = getLocalSqliteSeriesCount();
+                if (sqliteShows > totalShows) {
+                    totalShows = sqliteShows;
                 }
 
                 if (totalMovies > 0 || totalShows > 0) {
@@ -2095,18 +2180,62 @@ public class FirebaseSyncManager {
             String serverId = entry.getKey();
             String cleanBase = entry.getValue();
             if (!TextUtils.isEmpty(serverId) && !TextUtils.isEmpty(cleanBase)) {
-                syncDeltaHomeFiles(serverId, cleanBase, 0L);
-                pending.incrementAndGet();
-                pruneDeletedRecentLocalFiles(serverId, cleanBase, () -> {
+                pending.addAndGet(2);
+                Runnable finishOne = () -> {
                     if (pending.decrementAndGet() <= 0 && onComplete != null) {
                         mMainHandler.post(onComplete);
                     }
-                });
+                };
+                syncRecentFilesForManualRefresh(serverId, cleanBase, finishOne);
+                pruneDeletedRecentLocalFiles(serverId, cleanBase, finishOne);
             }
         }
         if (pending.get() == 0 && onComplete != null) {
             mMainHandler.post(onComplete);
         }
+    }
+
+    /**
+     * Lightweight manual pull-to-refresh check: queries at most the 20 most
+     * recently
+     * updated Firestore docs for the server so any file already in Firestore but
+     * missing
+     * locally becomes visible immediately without a full collection scan.
+     */
+    private void syncRecentFilesForManualRefresh(@NonNull String serverId, @NonNull String cleanBase,
+            @Nullable Runnable onDone) {
+        if (mFirestore == null || !isServerClaimed(serverId)) {
+            if (onDone != null)
+                onDone.run();
+            return;
+        }
+        mFirestore.collection("servers").document(serverId).collection("files")
+                .orderBy("updatedAt", Query.Direction.DESCENDING)
+                .limit(20)
+                .get()
+                .addOnSuccessListener(snaps -> {
+                    if (snaps != null && !snaps.isEmpty()) {
+                        List<DocumentSnapshot> docs = snaps.getDocuments();
+                        mExecutor.execute(() -> {
+                            try {
+                                if (processDocumentSnapshots(docs, cleanBase)) {
+                                    scheduleContentResolverNotify();
+                                }
+                                updateSyncWatermarkFromDocs(serverId, docs);
+                            } finally {
+                                if (onDone != null)
+                                    onDone.run();
+                            }
+                        });
+                    } else if (onDone != null) {
+                        onDone.run();
+                    }
+                })
+                .addOnFailureListener(e -> {
+                    Log.w(TAG, "syncRecentFilesForManualRefresh failed for " + serverId + ": " + e.getMessage());
+                    if (onDone != null)
+                        onDone.run();
+                });
     }
 
     /**
@@ -2146,7 +2275,8 @@ public class FirebaseSyncManager {
                         }
                     }
                 }
-                // Also check any watch-history stub rows (_size = 1MB) that may have fallen below top 20
+                // Also check any watch-history stub rows (_size = 1MB) that may have fallen
+                // below top 20
                 try (Cursor cStub = cr.query(
                         VideoStore.Video.Media.EXTERNAL_CONTENT_URI,
                         new String[] { VideoStore.Video.VideoColumns._ID, VideoStore.MediaColumns.DATA },
@@ -2277,15 +2407,6 @@ public class FirebaseSyncManager {
                     sp.edit().putBoolean(restoreDatesKey, true).apply();
                     mExecutor.execute(() -> {
                         try {
-                            ContentResolver cr = mContext.getContentResolver();
-                            Uri rawFilesUri = Uri.parse("content://" + VideoStore.AUTHORITY + "/raw/files");
-                            ContentValues resetCv = new ContentValues();
-                            resetCv.put(VideoStore.MediaColumns.DATE_ADDED, 1000000000L);
-                            int resetCount = cr.update(rawFilesUri, resetCv,
-                                    VideoStore.MediaColumns.DATE_ADDED + " >= ?",
-                                    new String[] { "1796625000" });
-                            Log.i(TAG, "restore_dates_v1: Reset " + resetCount + " flooded date_added row(s)");
-
                             List<DocumentSnapshot> restoreDocs = new ArrayList<>();
                             try {
                                 QuerySnapshot sSnaps = Tasks.await(
@@ -2319,9 +2440,18 @@ public class FirebaseSyncManager {
                             } catch (Throwable ignored) {
                             }
                             if (!restoreDocs.isEmpty()) {
+                                // Only reset flooded dates once real server timestamps are in hand
+                                ContentResolver cr = mContext.getContentResolver();
+                                Uri rawFilesUri = Uri.parse("content://" + VideoStore.AUTHORITY + "/raw/files");
+                                ContentValues resetCv = new ContentValues();
+                                resetCv.put(VideoStore.MediaColumns.DATE_ADDED, 1000000000L);
+                                int resetCount = cr.update(rawFilesUri, resetCv,
+                                        VideoStore.MediaColumns.DATE_ADDED + " >= ?",
+                                        new String[] { "1796625000" });
+                                Log.i(TAG, "restore_dates_v1: Reset " + resetCount + " flooded date_added row(s)");
                                 processDocumentSnapshots(restoreDocs, cleanBase);
+                                scheduleContentResolverNotify();
                             }
-                            scheduleContentResolverNotify();
                         } catch (Throwable t) {
                             Log.w(TAG, "restore_dates_v1 error: " + t.getMessage());
                         }
@@ -2369,6 +2499,110 @@ public class FirebaseSyncManager {
      * Never performs background bulk downloads. Further items are fetched
      * on-demand.
      */
+    private List<DocumentSnapshot> fetchCatchupCandidateDocs(@NonNull String serverId,
+            @NonNull SharedPreferences wmPrefs) {
+        List<DocumentSnapshot> fileSnaps = new ArrayList<>();
+        boolean allQueriesSucceeded = true;
+
+        try {
+            DocumentSnapshot lastShow = null;
+            while (true) {
+                Query showQ = mFirestore.collection("servers").document(serverId).collection("files")
+                        .whereEqualTo("type", "show")
+                        .limit(200);
+                if (lastShow != null) {
+                    showQ = showQ.startAfter(lastShow);
+                }
+                QuerySnapshot showSnaps = Tasks.await(showQ.get(), 10, TimeUnit.SECONDS);
+                if (showSnaps == null || showSnaps.isEmpty()) {
+                    break;
+                }
+                List<DocumentSnapshot> pageDocs = showSnaps.getDocuments();
+                fileSnaps.addAll(pageDocs);
+                if (pageDocs.size() < 200) {
+                    break;
+                }
+                lastShow = pageDocs.get(pageDocs.size() - 1);
+            }
+        } catch (Throwable t) {
+            allQueriesSucceeded = false;
+            Log.e(TAG, "fetchCatchupCandidateDocs: show query failed for server " + serverId, t);
+        }
+
+        try {
+            DocumentSnapshot lastMovie = null;
+            while (true) {
+                Query movieQ = mFirestore.collection("servers").document(serverId).collection("files")
+                        .whereEqualTo("type", "movie")
+                        .orderBy("createdAt", Query.Direction.DESCENDING)
+                        .limit(200);
+                if (lastMovie != null) {
+                    movieQ = movieQ.startAfter(lastMovie);
+                }
+                QuerySnapshot movieSnaps = Tasks.await(movieQ.get(), 10, TimeUnit.SECONDS);
+                if (movieSnaps == null || movieSnaps.isEmpty()) {
+                    break;
+                }
+                List<DocumentSnapshot> pageDocs = movieSnaps.getDocuments();
+                fileSnaps.addAll(pageDocs);
+                if (pageDocs.size() < 200) {
+                    break;
+                }
+                lastMovie = pageDocs.get(pageDocs.size() - 1);
+            }
+        } catch (Throwable t) {
+            allQueriesSucceeded = false;
+            Log.e(TAG, "fetchCatchupCandidateDocs: movie query failed for server " + serverId, t);
+        }
+
+        try {
+            Set<Long> seenShowIds = new HashSet<>();
+            DocumentSnapshot lastEp = null;
+            while (true) {
+                Query epQ = mFirestore.collection("servers").document(serverId).collection("files")
+                        .whereEqualTo("type", "episode")
+                        .orderBy("createdAt", Query.Direction.DESCENDING)
+                        .limit(300);
+                if (lastEp != null) {
+                    epQ = epQ.startAfter(lastEp);
+                }
+                QuerySnapshot epSnaps = Tasks.await(epQ.get(), 12, TimeUnit.SECONDS);
+                if (epSnaps == null || epSnaps.isEmpty()) {
+                    break;
+                }
+                List<DocumentSnapshot> pageDocs = epSnaps.getDocuments();
+                for (DocumentSnapshot ed : pageDocs) {
+                    Long sId = ed.getLong("showOnlineId");
+                    if (sId != null && sId > 0) {
+                        if (!seenShowIds.contains(sId)) {
+                            seenShowIds.add(sId);
+                            fileSnaps.add(ed);
+                        }
+                    } else {
+                        fileSnaps.add(ed);
+                    }
+                }
+                if (pageDocs.size() < 300) {
+                    break;
+                }
+                lastEp = pageDocs.get(pageDocs.size() - 1);
+            }
+        } catch (Throwable t) {
+            allQueriesSucceeded = false;
+            Log.e(TAG, "fetchCatchupCandidateDocs: episode query failed for server " + serverId, t);
+        }
+
+        if (!fileSnaps.isEmpty()) {
+            updateSyncWatermarkFromDocs(serverId, fileSnaps);
+        }
+        if (allQueriesSucceeded) {
+            wmPrefs.edit().putBoolean("catchup_v2_" + serverId, true).apply();
+            Log.i(TAG, "fetchCatchupCandidateDocs: completed catchup_v2 for server " + serverId
+                    + " (" + fileSnaps.size() + " candidate docs)");
+        }
+        return fileSnaps;
+    }
+
     public void syncInitialHomeFiles(@NonNull String serverId, @NonNull String cleanBase) {
         mExecutor.execute(() -> {
             try {
@@ -2449,8 +2683,19 @@ public class FirebaseSyncManager {
                 }
 
                 // 0. If local SQLite already has movies, shows, and episodes populated, skip
-                // initial mass fetch, but still run incremental updatedAt delta sync
+                // initial mass fetch, but run one-time catchup_v2 if not yet completed, then delta sync
                 if (localShowCount >= 18 && localMovieCount >= 20 && localEpCount >= 6 && seasonStubCount >= 50) {
+                    SharedPreferences wmPrefs = mContext.getSharedPreferences("lucent_sync_watermarks",
+                            Context.MODE_PRIVATE);
+                    if (!wmPrefs.getBoolean("catchup_v2_" + serverId, false)) {
+                        Log.i(TAG, "syncInitialHomeFiles: running one-time catchup_v2 for server " + serverId);
+                        List<DocumentSnapshot> catchupDocs = fetchCatchupCandidateDocs(serverId, wmPrefs);
+                        if (!catchupDocs.isEmpty() && processDocumentSnapshots(catchupDocs, cleanBase)) {
+                            scheduleContentResolverNotify();
+                        }
+                        fetchLibraryStats(null);
+                        return;
+                    }
                     Log.i(TAG, "syncInitialHomeFiles: SQLite already populated (" + localMovieCount + " movies, "
                             + localShowCount + " shows, " + localEpCount + " eps, " + seasonStubCount
                             + " season stubs). Running delta sync only.");
@@ -6879,7 +7124,8 @@ public class FirebaseSyncManager {
             }
             String fullUri = serverBaseUri + rel;
 
-            // Verify on server (when off main thread) that this file wasn't deleted or renamed
+            // Verify on server (when off main thread) that this file wasn't deleted or
+            // renamed
             // before inserting a watch-history stub row into SQLite.
             if (mFirestore != null && serverId != null && docId != null
                     && android.os.Looper.myLooper() != android.os.Looper.getMainLooper()) {
@@ -6908,7 +7154,8 @@ public class FirebaseSyncManager {
                         }
                     }
                 } catch (Throwable ignored) {
-                    // Offline or timeout; fall through and let async check / pull-to-refresh handle it
+                    // Offline or timeout; fall through and let async check / pull-to-refresh handle
+                    // it
                 }
             }
 
@@ -7795,7 +8042,7 @@ public class FirebaseSyncManager {
                                     rawFilesUri,
                                     VideoStore.MediaColumns.DATA + " LIKE ? AND "
                                             + VideoStore.Video.VideoColumns.ARCHOS_MEDIA_SCRAPER_ID + " <= 0",
-                                    new String[] { "webdavs://%" });
+                                    new String[] { "webdavs://stream.sskhekhaliya.in%" });
                             if (purgedUnscraped > 0) {
                                 Log.i(TAG, "cleanupOrphanedScraperPointers: Purged " + purgedUnscraped
                                         + " unscraped NetworkScanner row(s)");
@@ -7874,6 +8121,7 @@ public class FirebaseSyncManager {
 
                     // Reset cached season fully fetched state so incomplete shows refresh
                     mFullyFetchedSeasons.clear();
+                    mDiscoveredShowSeasons.clear();
                     try {
                         mContext.getSharedPreferences("lucent_fetched_seasons", Context.MODE_PRIVATE)
                                 .edit().clear().apply();
@@ -7901,7 +8149,8 @@ public class FirebaseSyncManager {
                     }
                 }
                 repairMismatchedShowYearEpisodes();
-                // Self-heal any Season 0 (Specials) episodes that previously lacked TMDb episode metadata
+                // Self-heal any Season 0 (Specials) episodes that previously lacked TMDb
+                // episode metadata
                 try (Cursor s0c = cr.query(VideoStore.Video.Media.EXTERNAL_CONTENT_URI,
                         new String[] {
                                 VideoStore.Video.VideoColumns._ID,
@@ -7934,8 +8183,10 @@ public class FirebaseSyncManager {
     }
 
     /**
-     * One-time repair for TV episodes whose filename/folder carries an explicit year (e.g. "Berserk (1997)")
-     * that mismatches their linked show's premiered year (e.g. merged into "Berserk (2016)").
+     * One-time repair for TV episodes whose filename/folder carries an explicit
+     * year (e.g. "Berserk (1997)")
+     * that mismatches their linked show's premiered year (e.g. merged into "Berserk
+     * (2016)").
      */
     private void repairMismatchedShowYearEpisodes() {
         try {
@@ -7968,8 +8219,8 @@ public class FirebaseSyncManager {
             if (TextUtils.isEmpty(tmdbKey)) {
                 return;
             }
-            java.util.regex.Pattern titleYearPattern =
-                    java.util.regex.Pattern.compile("([^/\\\\]+?)\\s*\\((19\\d{2}|20\\d{2})\\)");
+            java.util.regex.Pattern titleYearPattern = java.util.regex.Pattern
+                    .compile("([^/\\\\]+?)\\s*\\((19\\d{2}|20\\d{2})\\)");
             Map<String, Long> resolvedShowCache = new HashMap<>();
             boolean anyRepaired = false;
 
@@ -8015,7 +8266,8 @@ public class FirebaseSyncManager {
                             targetShowOnlineId = TmdbCatalogClient.searchShow(matchedTitle, fileYear, tmdbKey);
                             resolvedShowCache.put(cacheKey, targetShowOnlineId);
                         }
-                        if (targetShowOnlineId != null && targetShowOnlineId > 0 && targetShowOnlineId != currentShowId) {
+                        if (targetShowOnlineId != null && targetShowOnlineId > 0
+                                && targetShowOnlineId != currentShowId) {
                             Log.i(TAG, "repairMismatchedShowYearEpisodes: Splitting videoId=" + videoId
                                     + " (" + matchedTitle + " " + fileYear + ") from showOnlineId=" + currentShowId
                                     + " -> " + targetShowOnlineId + " S" + season + "E" + episode);

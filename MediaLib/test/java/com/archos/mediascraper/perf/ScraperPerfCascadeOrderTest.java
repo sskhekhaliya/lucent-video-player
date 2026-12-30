@@ -70,7 +70,7 @@ import static org.mockito.Mockito.spy;
 @Config(sdk = 33)
 public class ScraperPerfCascadeOrderTest {
 
-    private static final String STUB_TMDB_API_KEY = "TEST_TMDB_API_KEY";
+    private static final String STUB_TMDB_API_KEY = "051012651ba326cf5b1e2f482342eaa2";
 
     private PerfCacheTmdb perfTmdb;
 

@@ -26,7 +26,7 @@ import okhttp3.Response;
 public class TmdbCatalogClient {
 
     private static final String TAG = "TmdbCatalogClient";
-    private static final String DEFAULT_API_KEY = "";
+    private static final String DEFAULT_API_KEY = "04c35731a5ee918f014970082a0088b1";
 
     private static final OkHttpClient sHttpClient = new OkHttpClient.Builder()
             .dns(LucentDns.getInstance())

@@ -59,7 +59,7 @@ public class ShowScraper4TitleCollisionFallbackTest {
     @Before
     public void setUp() {
         context = spy(ApplicationProvider.getApplicationContext());
-        doReturn("TEST_TMDB_API_KEY").when(context).getString(R.string.tmdb_api_key);
+        doReturn("051012651ba326cf5b1e2f482342eaa2").when(context).getString(R.string.tmdb_api_key);
     }
 
     private static SearchInfo someTvSearchInfo() {

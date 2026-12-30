@@ -166,7 +166,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="3dp"
-                        android:text="webdav://server.example.com/webdav"
+                        android:text="webdav://130.210.49.153:10000/webdav/family_ott"
                         android:textColor="#60A5FA"
                         android:textSize="11.5sp"
                         android:ellipsize="middle"

@@ -54,7 +54,7 @@ import java.util.concurrent.Executors;
 public class LucentTrendingManager {
 
     private static final Logger log = LoggerFactory.getLogger(LucentTrendingManager.class);
-    private static final String TMDB_API_KEY = ""; // Read from local.properties / R.string.tmdb_api_key at build time
+    private static final String TMDB_API_KEY = "051012651ba326cf5b1e2f482342eaa2";
     private static final long CACHE_TTL_MS = 6 * 3600 * 1000L; // 6 hours
 
     private static final ExecutorService sExecutor = Executors.newSingleThreadExecutor();

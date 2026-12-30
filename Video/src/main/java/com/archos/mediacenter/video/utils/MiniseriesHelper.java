@@ -98,7 +98,7 @@ public class MiniseriesHelper {
                 Context ctx = ArchosUtils.getGlobalContext();
                 String apiKey = ctx != null ? com.archos.mediacenter.video.sync.TmdbCatalogClient.getTmdbApiKey(ctx) : null;
                 if (apiKey == null || apiKey.trim().isEmpty()) {
-                    apiKey = "";
+                    apiKey = "051012651ba326cf5b1e2f482342eaa2";
                 }
                 String url = "https://api.themoviedb.org/3/tv/" + onlineId + "?api_key=" + apiKey;
                 org.json.JSONObject json = com.archos.mediacenter.video.sync.TmdbCatalogClient.fetchJson(url);

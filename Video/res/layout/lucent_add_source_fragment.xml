@@ -861,7 +861,7 @@
                             android:background="@null"
                             android:fontFamily="sans-serif"
                             android:gravity="center_vertical|end"
-                            android:hint="server.example.com"
+                            android:hint="130.210.49.153"
                             android:inputType="textUri"
                             android:singleLine="true"
                             android:textColor="#FFFFFFFF"
